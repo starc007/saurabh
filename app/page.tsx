@@ -1,21 +1,17 @@
-"use client";
-
-import Highlights from "@/components/Highlights";
 import Header from "@/components/Header";
-import About from "@/components/About";
-import TechStack from "@/components/TechStack";
+import Products from "@/components/Products";
 import ProjectSection from "@/components/ProjectSection";
+import About from "@/components/About";
+import Contact from "@/components/Contact";
 
-const Home = () => {
+export default function Home() {
   return (
     <>
       <Header />
-      <Highlights />
+      <Products />
       <ProjectSection />
       <About />
-      <TechStack />
+      <Contact />
     </>
   );
-};
-
-export default Home;
+}

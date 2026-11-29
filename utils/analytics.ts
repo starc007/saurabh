@@ -1,5 +1,7 @@
 import { createTracwell, type TracwellClient } from "tracwell";
-import type { FilterValue } from "@/components/FilterChips";
+import type { ProjectCategory } from "@/utils/constant";
+
+type FilterValue = "all" | ProjectCategory;
 
 let analytics: TracwellClient | undefined;
 

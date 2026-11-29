@@ -44,17 +44,20 @@ export function TextReveal({
   const lines = Array.isArray(text) ? text : [text];
   const s = { ...DEFAULT_SPRING, ...spring };
 
-  let unitIndex = 0;
+  const lineUnits = lines.map((line) => (split === "word" ? line.split(" ") : Array.from(line)));
+  // Index of each line's first unit, so the stagger runs across lines.
+  const lineStarts = lineUnits.map((_, li) =>
+    lineUnits.slice(0, li).reduce((sum, units) => sum + units.length, 0),
+  );
 
   return (
     <Comp ref={ref} className={cn("block", className)}>
       {lines.map((line, li) => {
-        const units = split === "word" ? line.split(" ") : Array.from(line);
+        const units = lineUnits[li];
         return (
           <span key={`${line}-${li}`} className="block">
             {units.map((unit, i) => {
-              const d = delay + unitIndex * stagger;
-              unitIndex += 1;
+              const d = delay + (lineStarts[li] + i) * stagger;
               return (
                 <motion.span
                   key={`${unit}-${i}`}

@@ -38,6 +38,16 @@ export const TECH_STACK = [
   "Cloudflare",
 ];
 
+const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+
+/** Sortable value from dates like "Mar, 2026", "September, 2026" or "2026". */
+export const projectSortKey = (p: Project) => {
+  const [first, second] = (p.date ?? "").split(",").map((s) => s.trim());
+  const year = Number(second ?? first) || 0;
+  const month = second ? MONTHS.indexOf(first.slice(0, 3).toLowerCase()) : -1;
+  return year * 100 + month + 1;
+};
+
 // Mapping helper to ensure consistency
 const mapProject = (p: Project): Project => ({
   ...p,
@@ -54,22 +64,72 @@ export const RECENT_PROJECTS: Project[] = (
       title: "Pulse",
       description:
         "A native macOS activity monitor. See which apps cause spikes, save a moment, and keep your history on your Mac.",
+      techStack: ["Swift", "SwiftUI", "Cloudflare Workers", "D1"],
+      github: "https://github.com/starc007/pulse-mac",
       demo: "https://pulsemac.app",
-      date: "2026",
+      date: "Oct, 2026",
       metrics: ["50+ licenses sold"],
       tag: ["Personal", "Product"],
       categories: ["product"],
       featured: true,
     },
     {
+      id: 1247,
+      title: "dotsafe",
+      description:
+        "A local-first, zero-knowledge secret manager for developers. Your .env files and API keys stay encrypted on your machine and sync through storage you already own. AI agents can run with your keys without ever seeing them.",
+      techStack: ["Rust", "Tauri", "React", "Hono"],
+      github: "https://github.com/starc007/dotsafe",
+      demo: "https://dotsafe.dev",
+      date: "Oct, 2026",
+      tag: ["Personal", "Product"],
+      categories: ["product"],
+      featured: true,
+    },
+    {
+      id: 1244,
+      title: "Markd",
+      description:
+        "Local-first notes for people who write. Plain Markdown files on disk, a fast editor, todos, bookmarks, and a command palette. No account needed.",
+      techStack: ["Tauri", "TypeScript", "React"],
+      github: "https://github.com/starc007/markd",
+      demo: "https://usemarkd.app",
+      date: "Jan, 2026",
+      tag: ["Personal", "Product"],
+      categories: ["product"],
+      featured: true,
+    },
+    {
+      id: 1245,
+      title: "Arbitrum MCP",
+      description:
+        "An MCP server that gives AI agents Arbitrum tools: balances, token prices, contract reads, swaps, bridging, deploys, and ERC-8004 registration.",
+      techStack: ["TypeScript", "MCP", "viem"],
+      github: "https://github.com/starc007/arbitrum-mcp",
+      date: "April, 2026",
+      tag: ["Personal"],
+      categories: ["experiment", "web3"],
+    },
+    {
+      id: 1246,
+      title: "MPP Gateway",
+      description:
+        "A NodeOps gateway that lets AI agents deploy code by paying stablecoins. Agents pay per request over HTTP 402.",
+      techStack: ["TypeScript", "MPP"],
+      demo: "https://mpp-createos.nodeops.network",
+      date: "2026",
+      tag: ["Work"],
+      categories: ["web3"],
+    },
+    {
       id: 1242,
       title: "Tracwell",
       techStack: ["Next.js", "TypeScript", "Cloudflare Workers", "Hono", "ClickHouse"],
       description:
-        "Website and product analytics that connect traffic, signups, and revenue.",
+        "Agent-first product analytics. Your AI agent installs it, sets up goals and funnels, and tells you which traffic brings signups and payments.",
+      github: "https://github.com/starc007/tracwell",
       demo: "https://tracwell.app",
-      date: "September, 2026",
-      note: "Launched September 2026",
+      date: "Sep, 2026",
       tag: ["Personal", "Product"],
       categories: ["product"],
       featured: true,
@@ -77,8 +137,8 @@ export const RECENT_PROJECTS: Project[] = (
     {
       id: 1240,
       title: "beUI",
-      users: 180000,
-      metrics: ["2Mn+ page views"],
+      users: 220000,
+      metrics: ["3.2M+ page views"],
       description:
         "A free, open-source motion component library for React and Next.js. Ships polished primitives and product-ready blocks through shadcn-compatible registry endpoints, with agent-friendly docs and install routes.",
       techStack: ["React 19", "Next 15", "Tailwind v4", "Motion", "TypeScript"],
@@ -92,7 +152,7 @@ export const RECENT_PROJECTS: Project[] = (
     {
       id: 1241,
       title: "beUI Pro",
-      metrics: ["$20k+ revenue"],
+      metrics: ["$30k revenue in first 4 months"],
       description:
         "The premium companion to beUI: production-ready motion components and blocks for React and Next.js, sold with lifetime access.",
       techStack: ["React 19", "Next.js", "Tailwind CSS", "Motion", "TypeScript"],
@@ -109,7 +169,7 @@ export const RECENT_PROJECTS: Project[] = (
         "Autonomous Uniswap v4 LP management - a multi-agent system on Cloudflare.",
       techStack: ["Typescript", "Uniswap v4", "Cloudflare Workers"],
       github: "https://github.com/starc007/hydra-agent",
-      demo: "https:/hydra-dashboard-81h.pages.dev",
+      demo: "https://hydra-dashboard-81h.pages.dev",
       date: "May, 2026",
       tag: ["Hackathon"],
       categories: ["web3", "hackathon"],
@@ -127,7 +187,7 @@ export const RECENT_PROJECTS: Project[] = (
         "Cloudflare Workers",
         "Tempo",
       ],
-      github: "https://github.com/starc007/programmable-vas",
+      github: "https://github.com/starc007/programmable-va",
       demo: "https://x.com/saurra3h/status/2050635146794340622?s=20",
       date: "May, 2026",
       tag: ["Personal"],
@@ -197,7 +257,7 @@ export const RECENT_PROJECTS: Project[] = (
       id: 1230,
       title: "Merin",
       description:
-        "An AI tool for creators. Generate YouTube thumbnails, product photos, and short videos from a prompt.",
+        "An AI studio for creators. Make YouTube thumbnails, product photos, UGC videos, and short-form visuals from a prompt.",
       techStack: ["Next.js", "Typescript", "Gemini", "Veo", "Polar"],
       demo: "https://merin.app",
       date: "April, 2026",
@@ -549,19 +609,10 @@ export const ALL_PROJECTS: Project[] = (
   ] as Project[]
 ).map(mapProject);
 
-export const EVERY_PROJECT: Project[] = [...RECENT_PROJECTS, ...ALL_PROJECTS];
-
-export const FEATURED_PROJECTS: Project[] = EVERY_PROJECT.filter(
-  (p) => p.featured,
+/** Every project, newest first. */
+export const EVERY_PROJECT: Project[] = [...RECENT_PROJECTS, ...ALL_PROJECTS].sort(
+  (a, b) => projectSortKey(b) - projectSortKey(a),
 );
 
-export const PROJECTS = RECENT_PROJECTS; // Default fallback
-
-export const BIO_DATA = `
-Saurabh is a Design Engineer focused on the intersection of visual precision and software performance.
-He builds high-performance tools for developers and crypto-native experiences.
-Currently based in India, GMT+5:30.
-Professional history includes tenure at NodeOps (Current), Playota, and various freelance engagements with Polygon and Powerloom.
-Specialized in React, Next.js, Framer Motion, and Rust.
-Tone of Voice: Calm, precise, slightly poetic, confident but humble.
-`;
+export const findProject = (title: string) =>
+  EVERY_PROJECT.find((p) => p.title === title);

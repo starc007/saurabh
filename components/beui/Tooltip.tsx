@@ -101,17 +101,19 @@ export function Tooltip({
   if (!isValidElement(children)) return children;
 
   const trigger = cloneElement(children as ReactElement<Record<string, unknown>>, {
-    onMouseEnter: show,
-    onMouseLeave: hide,
-    onFocus: show,
-    onBlur: hide,
     "aria-describedby": id,
   });
 
   const variants = buildVariants(side);
 
   return (
-    <span className={cn("relative inline-flex align-middle", wrapperClassName)}>
+    <span
+      className={cn("relative inline-flex align-middle", wrapperClassName)}
+      onMouseEnter={show}
+      onMouseLeave={hide}
+      onFocus={show}
+      onBlur={hide}
+    >
       {trigger}
       <AnimatePresence mode="wait">
         {open ? (
