@@ -129,7 +129,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   .icon-button:hover { background: var(--canvas-raised); color: var(--ink); }
   .product-card:hover .product-shot { transform: translateY(0); }
   .product-card:hover .product-arrow { transform: translate(2px, -2px); }
-  .work-row:hover .work-arrow { opacity: 1; transform: translate(0, 0); }
+  .work-row:hover .work-arrow, .project-row:hover .work-arrow { opacity: 1; transform: translate(0, 0); }
+  .project-row:hover { background: var(--canvas-raised); }
 }
 @media (hover: none) { .work-arrow { opacity: 1; transform: none; } }
 

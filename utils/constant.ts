@@ -82,7 +82,6 @@ export const RECENT_PROJECTS: Project[] = (
       github: "https://github.com/starc007/dotsafe",
       demo: "https://dotsafe.dev",
       date: "Oct, 2026",
-      note: "Building now.",
       tag: ["Personal", "Product"],
       categories: ["product"],
       featured: true,

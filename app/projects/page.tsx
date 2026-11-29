@@ -1,9 +1,11 @@
 "use client";
 
-import { motion } from "motion/react";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { EVERY_PROJECT, type ProjectCategory } from "@/utils/constant";
+import { AnimatePresence, LayoutGroup, motion } from "motion/react";
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
+import { EVERY_PROJECT, type Project, type ProjectCategory } from "@/utils/constant";
 import ProjectItem from "@/components/ProjectItem";
+import { ProjectSearch } from "@/components/ProjectSearch";
+import { HeroMist } from "@/components/HeroMist";
 import { Tabs, TabsList, TabsTrigger } from "@/components/beui/Tabs";
 import { trackProjectFilterApplied } from "@/utils/analytics";
 import { EASE_OUT } from "@/utils/motion";
@@ -18,16 +20,29 @@ const FILTERS: { value: FilterValue; label: string }[] = [
   { value: "hackathon", label: "Hackathons" },
 ];
 
-const matches = (filter: FilterValue) => (p: (typeof EVERY_PROJECT)[number]) =>
-  filter === "all" || !!p.categories?.includes(filter);
+const inFilter = (filter: FilterValue) => (p: Project) => filter === "all" || !!p.categories?.includes(filter);
+
+const searchText = (p: Project) =>
+  [p.title, p.description, p.note, ...(p.techStack ?? p.tech ?? []), ...(p.tag ?? [])].join(" ").toLowerCase();
+
+// Short, no springs: list reflow should feel quick, not bouncy.
+const ROW = { duration: 0.22, ease: EASE_OUT };
 
 export default function ProjectPage() {
   const [filter, setFilter] = useState<FilterValue>("all");
+  const [query, setQuery] = useState("");
+  const deferredQuery = useDeferredValue(query);
 
-  const filtered = useMemo(() => EVERY_PROJECT.filter(matches(filter)), [filter]);
+  const filtered = useMemo(() => {
+    const words = deferredQuery.toLowerCase().split(/\s+/).filter(Boolean);
+    return EVERY_PROJECT.filter(inFilter(filter)).filter((p) => {
+      const text = searchText(p);
+      return words.every((w) => text.includes(w));
+    });
+  }, [filter, deferredQuery]);
 
   const byYear = useMemo(() => {
-    const groups = new Map<string, typeof filtered>();
+    const groups = new Map<string, Project[]>();
     for (const p of filtered) {
       const year = p.year ?? "Earlier";
       groups.set(year, [...(groups.get(year) ?? []), p]);
@@ -45,56 +60,106 @@ export default function ProjectPage() {
 
   return (
     <section aria-labelledby="projects-title" className="mb-16">
-      <motion.div
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, ease: EASE_OUT }}
-      >
-        <h1 id="projects-title" className="text-[26px] font-medium tracking-[-0.035em] text-ink">
-          Projects
-        </h1>
-        <p className="mt-1.5 text-[13px] text-ink-2">
-          {EVERY_PROJECT.length} things I&apos;ve shipped since 2022. Products, experiments, and hackathon builds.
-        </p>
+      <div className="relative pt-2">
+        <motion.div
+          className="hero-field absolute left-1/2 -top-48 h-[calc(100%+15rem)] w-screen -translate-x-1/2"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1.4, ease: EASE_OUT, delay: 0.1 }}
+        >
+          <HeroMist className="size-full" />
+        </motion.div>
 
-        <div className="-mx-4 mt-6 overflow-x-auto px-4 [scrollbar-width:none]">
-          <Tabs value={filter} onValueChange={(v) => setFilter(v as FilterValue)}>
-            <TabsList>
-              {FILTERS.map(({ value, label }) => (
-                <TabsTrigger key={value} value={value} className="gap-1.5 px-3 py-1 text-[12px]">
-                  {label}
-                  <span className="font-mono text-[10px] text-ink-3">
-                    {EVERY_PROJECT.filter(matches(value)).length}
-                  </span>
-                </TabsTrigger>
-              ))}
-            </TabsList>
-          </Tabs>
-        </div>
-      </motion.div>
-
-      <motion.div
-        key={filter}
-        initial={{ opacity: 0, y: 6 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.22, ease: EASE_OUT }}
-        className="mt-8 space-y-6"
-        aria-live="polite"
-      >
-        {byYear.map(([year, projects]) => (
-          <div key={year} className="grid gap-1 border-t border-edge-subtle pt-3 sm:grid-cols-[4.5rem_1fr] sm:gap-4">
-            <h2 className="pt-3 font-mono text-[11px] text-ink-3">
-              {year}
-              <span className="ml-1.5 text-ink-3/60">{projects.length}</span>
-            </h2>
-            <div className="divide-y divide-edge-subtle">
-              {projects.map((project) => (
-                <ProjectItem key={project.title} project={project} />
-              ))}
+        <motion.div
+          className="relative"
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: EASE_OUT }}
+        >
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h1 id="projects-title" className="text-[26px] font-medium tracking-[-0.035em] text-ink sm:text-[32px]">
+                Projects
+              </h1>
+              <p className="mt-2 text-[14px] text-ink-2">Things I&apos;ve shipped. Products, experiments, and hackathon builds.</p>
             </div>
+            <ProjectSearch value={query} onChange={setQuery} />
           </div>
-        ))}
-      </motion.div>
+
+          <div className="-mx-4 mt-6 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0">
+            <Tabs value={filter} onValueChange={(v) => setFilter(v as FilterValue)}>
+              <TabsList className="bg-canvas-raised/80 backdrop-blur">
+                {FILTERS.map(({ value, label }) => (
+                  <TabsTrigger key={value} value={value} className="gap-1.5 px-3 py-1 text-[12px]">
+                    {label}
+                    <span className="font-mono text-[10px] text-ink-3">{EVERY_PROJECT.filter(inFilter(value)).length}</span>
+                  </TabsTrigger>
+                ))}
+              </TabsList>
+            </Tabs>
+          </div>
+        </motion.div>
+      </div>
+
+      <div className="mt-12" aria-live="polite">
+        <LayoutGroup>
+          <AnimatePresence initial={false} mode="popLayout">
+            {byYear.map(([year, projects]) => (
+              <motion.div
+                key={year}
+                layout="position"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={ROW}
+                className="grid gap-1 border-t border-edge-subtle pb-6 pt-4 sm:grid-cols-[5rem_1fr] sm:gap-4"
+              >
+                <h2 className="self-start pt-3 font-mono text-[11px] text-ink-3 sm:sticky sm:top-6">
+                  {year}
+                  <span className="ml-1.5 opacity-60">{projects.length}</span>
+                </h2>
+                <div>
+                  <AnimatePresence initial={false} mode="popLayout">
+                    {projects.map((project) => (
+                      <motion.div
+                        key={project.title}
+                        layout="position"
+                        initial={{ opacity: 0, y: 6 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -4 }}
+                        transition={ROW}
+                      >
+                        <ProjectItem project={project} />
+                      </motion.div>
+                    ))}
+                  </AnimatePresence>
+                </div>
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </LayoutGroup>
+
+        {filtered.length === 0 && (
+          <motion.div
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={ROW}
+            className="rounded-2xl border border-dashed border-edge px-6 py-12 text-center"
+          >
+            <p className="text-[13px] text-ink">Nothing matches &ldquo;{deferredQuery}&rdquo;</p>
+            <button
+              type="button"
+              onClick={() => {
+                setQuery("");
+                setFilter("all");
+              }}
+              className="text-link mt-2 text-[12px] text-ink-2"
+            >
+              Clear filters
+            </button>
+          </motion.div>
+        )}
+      </div>
     </section>
   );
 }
