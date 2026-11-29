@@ -3,7 +3,7 @@
 export const BIO =
   "Design / Frontend Engineer based in India, previously at NodeOps. I ship analytics, developer tools, and UI kits, and lately I'm building with AI agents and payments.";
 
-export const HEADLINE = "I build products people use and pay for.";
+export const HEADLINE = "I build products people use and pay for";
 
 export const LINKS = {
   website: "https://saura3h.xyz",
