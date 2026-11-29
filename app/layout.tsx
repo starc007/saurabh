@@ -5,13 +5,14 @@ import "./globals.css";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { MotionProvider } from "@/components/MotionProvider";
 import { TracwellAnalytics } from "@/components/TracwellAnalytics";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://saura3h.xyz"),
   title: "Saurabh | Design Engineer & Product Builder",
   description:
-    "Frontend engineer building tools for developers and crypto products. Works with React, Next.js, and Rust.",
+    "Design and frontend engineer based in India, building analytics, developer tools, UI kits, and tools for AI agents and payments.",
   keywords: [
     "Saurabh",
     "Design Engineer",
@@ -57,12 +58,13 @@ export default function RootLayout({
       >
         <TracwellAnalytics />
         <ThemeProvider>
-
-          <main className="max-w-156 mx-auto px-6 sm:px-8 pt-8 sm:pt-18 pb-8 sm:pb-12">
-            <SiteNav />
-            {children}
-            <Footer />
-          </main>
+          <MotionProvider>
+            <main className="mx-auto max-w-160 px-4 pt-8 pb-8 sm:px-8 sm:pt-16 sm:pb-12">
+              <SiteNav />
+              {children}
+              <Footer />
+            </main>
+          </MotionProvider>
         </ThemeProvider>
       </body>
     </html>

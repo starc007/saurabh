@@ -12,14 +12,14 @@ export default function SiteNav() {
   const navigationId = useId();
   const reducedMotion = useReducedMotion();
   return (
-    <header className="profile-header enter">
+    <header className="profile-header">
       <Link href="/" aria-label="Saurabh home" className="profile-avatar">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/profile.png" alt="" width={44} height={44} />
       </Link>
       <div>
         <Link href="/" className="profile-name">Saurabh</Link>
-        <p className="profile-role">Design engineer & product builder</p>
+        <p className="profile-role">Design / Frontend Engineer</p>
       </div>
       <nav aria-label="Main navigation" className="profile-nav">
         <LayoutGroup id={navigationId}>
@@ -33,7 +33,7 @@ export default function SiteNav() {
                     aria-hidden="true"
                     layoutId="active-navigation"
                     initial={false}
-                    transition={reducedMotion ? { duration: 0 } : { type: "spring", stiffness: 360, damping: 32, mass: 0.6 }}
+                    transition={reducedMotion ? { duration: 0 } : { duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
                   />}
                   <item.icon className="nav-tab-label" size={15} strokeWidth={1.75} aria-hidden="true" />
                 </Link>

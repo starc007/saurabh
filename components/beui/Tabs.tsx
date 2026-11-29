@@ -22,10 +22,8 @@ function useTabs() {
 }
 
 const transition: Transition = {
-  type: "spring",
-  stiffness: 170,
-  damping: 24,
-  mass: 1.2,
+  duration: 0.22,
+  ease: [0.16, 1, 0.3, 1],
 };
 
 export function Tabs({
@@ -119,10 +117,7 @@ export function TabsTrigger({
         <motion.span
           layoutId={layoutId}
           style={{ borderRadius: variant === "pill" ? 9999 : 8 }}
-          className={cn(
-            "absolute inset-0 bg-ink shadow-[0_1px_6px_rgb(0_0_0/0.06)]",
-            radius,
-          )}
+          className={cn("absolute inset-0 bg-canvas", radius)}
         />
       ) : null}
       <button
@@ -131,8 +126,8 @@ export function TabsTrigger({
         aria-selected={active}
         onClick={() => setValue(value)}
         className={cn(
-          "relative z-10 inline-flex items-center justify-center whitespace-nowrap bg-transparent px-3.5 py-1.5 text-sm font-medium text-white mix-blend-exclusion outline-none transition-opacity",
-          active ? "" : "opacity-70 hover:opacity-100",
+          "relative z-10 inline-flex items-center justify-center whitespace-nowrap bg-transparent px-3.5 py-1.5 text-sm font-medium transition-colors",
+          active ? "text-ink" : "text-ink-2 hover:text-ink",
           radius,
           className,
         )}
