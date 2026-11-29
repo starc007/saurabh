@@ -21,9 +21,8 @@ export default function SiteNav() {
   const progress = useTransform(scrollY, RANGE, [0, 1], { clamp: true });
   // Only transform and opacity change, so the header keeps its box and nothing below shifts.
   const avatarScale = useTransform(progress, [0, 1], [1, 0.7]);
+  // The name and role stay as they are; they only shift left into the space the avatar frees.
   const nameX = useTransform(progress, [0, 1], [0, -13]);
-  const nameY = useTransform(progress, [0, 1], [0, 8]);
-  const roleOpacity = useTransform(progress, [0, 0.5], [1, 0]);
   const glassOpacity = useTransform(progress, [0.2, 1], [0, 1]);
   const glassScale = useTransform(progress, [0.2, 1], [0.97, 1]);
 
@@ -43,11 +42,9 @@ export default function SiteNav() {
           style={{ scale: avatarScale, originX: 0 }}
         />
       </Link>
-      <motion.div className="relative" style={{ x: nameX, y: nameY }}>
+      <motion.div className="relative" style={{ x: nameX }}>
         <Link href="/" className="profile-name">Saurabh</Link>
-        <motion.p className="profile-role" style={{ opacity: roleOpacity }}>
-          Design / Frontend Engineer
-        </motion.p>
+        <p className="profile-role">Design / Frontend Engineer</p>
       </motion.div>
       <nav aria-label="Main navigation" className="profile-nav relative">
         <LayoutGroup id={navigationId}>
