@@ -33,7 +33,7 @@ export default function Header() {
       </motion.div>
 
       <div className="relative">
-        <h1 className="sr-only">Saurabh, design engineer and product builder</h1>
+        <h1 className="sr-only">Saurabh Chauhan, Design / Frontend Engineer</h1>
         <TextReveal
           as="p"
           text={["I build products", "people use and pay for."]}
