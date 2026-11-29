@@ -19,7 +19,9 @@ export function Reveal({
       className={className}
       initial={{ opacity: 0, y: 10 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
+      // "some": start as soon as any part shows. A height ratio left tall sections
+      // (Products on a phone) hidden after a refresh until the visitor scrolled.
+      viewport={{ once: true, amount: "some" }}
       transition={{ duration: 0.6, ease: EASE_OUT, delay }}
     >
       {children}
