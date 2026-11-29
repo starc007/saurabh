@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { TransitionLink as Link } from "./TransitionLink";
 import { ArrowRight } from "lucide-react";
 import CustomSection from "./CustomSection";
 import { SharedLayoutBg } from "./beui/SharedLayoutBg";

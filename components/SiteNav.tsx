@@ -1,9 +1,11 @@
 "use client";
 
 import { LayoutGroup, motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { House, FolderClosed } from "lucide-react";
+import { Command, House, FolderClosed } from "lucide-react";
+import { Tooltip } from "./beui/Tooltip";
+import { OPEN_COMMAND_MENU } from "./CommandMenu";
 import { useId } from "react";
-import Link from "next/link";
+import { TransitionLink as Link } from "./TransitionLink";
 import { ThemeToggle } from "./ThemeToggle";
 import { usePathname } from "next/navigation";
 
@@ -68,6 +70,17 @@ export default function SiteNav() {
             })}
           </div>
         </LayoutGroup>
+        <Tooltip content="Search ⌘K" side="bottom">
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event(OPEN_COMMAND_MENU))}
+            className="icon-button"
+            aria-label="Open command menu"
+            aria-keyshortcuts="Meta+K Control+K"
+          >
+            <Command size={15} strokeWidth={1.75} aria-hidden="true" />
+          </button>
+        </Tooltip>
         <ThemeToggle />
       </nav>
     </header>
