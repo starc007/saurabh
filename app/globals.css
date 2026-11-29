@@ -1,28 +1,7 @@
 @import "tailwindcss";
 
+/* Dark only. */
 :root {
-  color-scheme: light;
-  --canvas: #ffffff;
-  --canvas-raised: #f4f4f4;
-  --canvas-sunken: #ebebeb;
-  --edge: #e5e5e5;
-  --edge-subtle: #efefef;
-  --ink: #171717;
-  --ink-2: #5c5c5c;
-  --ink-3: #8f8f8f;
-  --accent: #262626;
-  --accent-bg: #f0f0f0;
-  --mist-bg: #f6f6f6;
-  --mist-1: #8c8c8c;
-  --mist-2: #bdbdbd;
-  --mist-3: #e8e8e8;
-  --mist-4: #7a7a7a;
-  --metal-bg: #0a0a0a;
-  --metal-1: #8f8f8f;
-  --metal-2: #ffffff;
-  --metal-3: #4d4d4d;
-}
-.dark {
   color-scheme: dark;
   --canvas: #0f0f0f;
   --canvas-raised: #1c1c1c;
@@ -68,7 +47,6 @@ body {
   font-family: var(--font-geist-sans), sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
-  transition: background-color 220ms ease, color 220ms ease;
 }
 ::selection { background: var(--accent-bg); color: var(--ink); }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
@@ -144,13 +122,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 }
 @media (hover: none) { .work-arrow { opacity: 1; transform: none; } }
 
-/* Command menu: borderless panel, lifted a step off the page in dark mode. */
-.command-panel { background: var(--canvas); }
-.dark .command-panel { background: #181818; }
-.command-key { background: var(--canvas-raised); }
-.dark .command-key { background: #242424; }
-.command-active { background: var(--canvas-raised); }
-.dark .command-active { background: #222222; }
+/* Command menu: borderless panel, lifted a step off the page. */
+.command-panel { background: #181818; }
+.command-key { background: #242424; }
+.command-active { background: #222222; }
 /* Rows fade out at the list's top and bottom edges instead of hitting a divider. */
 .command-list {
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14px, #000 calc(100% - 18px), transparent 100%);
@@ -159,25 +134,14 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 }
 .command-list::-webkit-scrollbar { display: none; }
 
-/* View transitions: html[data-vt] is set by ThemeProvider ("theme") and PageTransitions ("page"). */
+/* View transitions: html[data-vt="page"] is set by PageTransitions. */
 html[data-vt] *, html[data-vt] *::before, html[data-vt] *::after { transition: none !important; }
-/* Theme: no crossfade; the new theme is uncovered by the circle clip-path animated in JS. */
-html[data-vt="theme"]::view-transition-old(root),
-html[data-vt="theme"]::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 /* Pages: the nav stays put as its own layer while the page lifts out and the next one rises in. */
 html[data-vt="page"] .profile-header { view-transition-name: site-nav; }
 html[data-vt="page"]::view-transition-old(root) { animation: page-out 180ms cubic-bezier(0.4, 0, 1, 1) both; }
 html[data-vt="page"]::view-transition-new(root) { animation: page-in 360ms cubic-bezier(0.16, 1, 0.3, 1) both; }
 @keyframes page-out { to { opacity: 0; transform: translateY(-6px); filter: blur(3px); } }
 @keyframes page-in { from { opacity: 0; transform: translateY(10px); filter: blur(3px); } }
-
-/* Theme toggle */
-.theme-toggle { position: relative; width: 30px; height: 30px; cursor: pointer; overflow: hidden; }
-.theme-toggle svg { position: absolute; transition: transform 240ms cubic-bezier(.16,1,.3,1), opacity 180ms ease; }
-.theme-sun { opacity: 0; transform: rotate(-80deg) scale(.6); }
-.theme-moon { opacity: 1; transform: rotate(0) scale(1); }
-.theme-toggle[data-theme="dark"] .theme-sun { opacity: 1; transform: rotate(0) scale(1); }
-.theme-toggle[data-theme="dark"] .theme-moon { opacity: 0; transform: rotate(80deg) scale(.6); }
 
 @media (max-width: 420px) {
   .profile-role { display: none; }

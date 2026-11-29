@@ -12,12 +12,10 @@ import {
   House,
   Link2,
   Search,
-  SunMoon,
   type LucideIcon,
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { usePageTransition } from "./PageTransitions";
-import { useTheme } from "./ThemeProvider";
 import { Toast } from "./Toast";
 import { EVERY_PROJECT } from "@/utils/constant";
 import { LINKS } from "@/utils/profile";
@@ -62,7 +60,6 @@ export function CommandMenu() {
   const [active, setActive] = useState(0);
   const [toast, setToast] = useState<string | null>(null);
   const navigate = usePageTransition();
-  const { toggle } = useTheme();
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const returnFocus = useRef<HTMLElement | null>(null);
@@ -90,7 +87,6 @@ export function CommandMenu() {
         },
       },
       { id: "call", group: "Actions", label: "Book a call", keywords: "meet calendar cal", icon: CalendarDays, run: () => openUrl(LINKS.calendar) },
-      { id: "theme", group: "Actions", label: "Switch theme", keywords: "dark light mode", icon: SunMoon, run: () => toggle() },
       { id: "github", group: "Links", label: "GitHub", hint: "starc007", icon: Github, run: () => openUrl(LINKS.github) },
       { id: "x", group: "Links", label: "X", hint: "@saurra3h", keywords: "twitter", icon: Link2, run: () => openUrl(LINKS.x) },
       { id: "linkedin", group: "Links", label: "LinkedIn", icon: Link2, run: () => openUrl(LINKS.linkedin) },
@@ -105,7 +101,7 @@ export function CommandMenu() {
         run: () => openUrl((p.demoLink || p.githubLink)!),
       })),
     ],
-    [navigate, notify, toggle],
+    [navigate, notify],
   );
 
   const results = useMemo(() => {

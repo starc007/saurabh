@@ -6,7 +6,6 @@ import { Tooltip } from "./beui/Tooltip";
 import { OPEN_COMMAND_MENU } from "./CommandMenu";
 import { useId } from "react";
 import { TransitionLink as Link } from "./TransitionLink";
-import { ThemeToggle } from "./ThemeToggle";
 import { usePathname } from "next/navigation";
 
 // Scroll distance over which the header compacts. Everything is tied to scroll
@@ -81,7 +80,6 @@ export default function SiteNav() {
             <Command size={15} strokeWidth={1.75} aria-hidden="true" />
           </button>
         </Tooltip>
-        <ThemeToggle />
       </nav>
     </header>
   );

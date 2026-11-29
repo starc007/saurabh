@@ -5,7 +5,6 @@ import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
-import { ThemeProvider } from "@/components/ThemeProvider";
 import { MotionProvider } from "@/components/MotionProvider";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { PageTransitions } from "@/components/PageTransitions";
@@ -64,10 +63,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0f0f0f" },
-  ],
+  themeColor: "#0f0f0f",
+  colorScheme: "dark",
 };
 
 // Structured data so search engines tie the site, the person and the profiles together.
@@ -113,28 +110,25 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en">
       <head>
-        <script dangerouslySetInnerHTML={{ __html: `try{document.documentElement.classList.toggle('dark',localStorage.getItem('theme')==='dark')}catch{}` }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       </head>
       <body
         className={`${GeistSans.variable} ${GeistMono.variable} antialiased relative min-h-screen bg-canvas text-ink`}
       >
         <TracwellAnalytics />
-        <ThemeProvider>
-          <MotionProvider>
-            <PageTransitions>
-              <ScrollProgress />
-              <main className="mx-auto max-w-160 px-4 pt-8 pb-8 sm:px-8 sm:pt-16 sm:pb-12">
-                <SiteNav />
-                {children}
-                <Footer />
-              </main>
-              <CommandMenu />
-            </PageTransitions>
-          </MotionProvider>
-        </ThemeProvider>
+        <MotionProvider>
+          <PageTransitions>
+            <ScrollProgress />
+            <main className="mx-auto max-w-160 px-4 pt-8 pb-8 sm:px-8 sm:pt-16 sm:pb-12">
+              <SiteNav />
+              {children}
+              <Footer />
+            </main>
+            <CommandMenu />
+          </PageTransitions>
+        </MotionProvider>
       </body>
     </html>
   );
