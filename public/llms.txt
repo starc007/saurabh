@@ -22,7 +22,9 @@ Calendar: https://cal.com/saurra3h/30min
 
 ## Current Work
 
-- Frontend Engineer at NodeOps
+- Frontend Engineer at NodeOps from 2024 to November 2026
+- Building Tracwell, agent-first product analytics: your AI agent installs it, sets up goals and funnels, and answers which traffic brings signups and payments. https://tracwell.app
+- Building dotsafe, a local-first, zero-knowledge secret manager for developers. https://dotsafe.dev
 - Building beUI, a free open-source motion component library for React and Next.js with shadcn-compatible, agent-friendly registry endpoints
 - Building beUI Pro, the premium companion with production-ready motion components and blocks
 - Exploring agentic payments, AI + crypto, Tempo, Solana, MPP, and wallet safety systems
@@ -30,8 +32,9 @@ Calendar: https://cal.com/saurra3h/30min
 ## Notable Projects
 
 - Pulse: native macOS activity monitor with local history. 50+ licenses sold. Website: https://pulsemac.app
-- beUI: free open-source motion components and blocks for React and Next.js, distributed through shadcn-compatible registry endpoints.
-- beUI Pro: premium production-ready motion components and blocks with lifetime access.
+- Markd: local-first Markdown notes for macOS and Linux. Website: https://usemarkd.app
+- beUI: free open-source motion components and blocks for React and Next.js, distributed through shadcn-compatible registry endpoints. 220k+ users, 3.2M+ page views.
+- beUI Pro: premium production-ready motion components and blocks with lifetime access. About $30k revenue in its first 4 months.
 - Hydra Agent: autonomous Uniswap v4 LP management on Cloudflare Workers.
 - Programmable Virtual Addresses: Tempo smart contracts for programmable token payment splits.
 - Sentinel: reputation and limits system for AI agent wallets.

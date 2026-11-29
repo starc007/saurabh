@@ -26,7 +26,7 @@ He focuses on the intersection of visual precision and software performance, wit
 ## Work Profile
 
 - Location: India, GMT+5:30
-- Current role: Frontend Engineer at NodeOps
+- Previous role: Frontend Engineer at NodeOps, 2024 to November 2026
 - Previous role: Frontend Engineer at Bitbns
 - Primary identity: Design Engineer and Product Builder
 - Preferred tone: calm, precise, confident, humble
@@ -80,7 +80,34 @@ A free, open-source motion component library for React and Next.js. It includes 
 The premium companion to beUI, focused on production-ready motion components and blocks for React and Next.js. Available with lifetime access.
 
 - Demo: https://pro.beui.dev
+- Traction: about $30k revenue in its first 4 months
 - Stack: React 19, Next.js, Tailwind CSS, Motion, TypeScript
+- Tags: Personal, Product
+
+### dotsafe
+
+A local-first, zero-knowledge secret manager for developers. .env files and API keys stay encrypted on your machine and sync through storage you already own. AI agents can run commands with your keys without seeing them. In active development.
+
+- Website: https://dotsafe.dev
+- GitHub: https://github.com/starc007/dotsafe
+- Stack: Rust, Tauri, React, Hono
+- Tags: Personal, Product
+
+### Tracwell
+
+Agent-first product analytics. Your AI agent installs it, sets up goals and funnels, and answers which traffic brings signups and payments. The dashboard shows the same numbers, with a cookieless option.
+
+- Demo: https://tracwell.app
+- GitHub: https://github.com/starc007/tracwell
+- Tags: Personal, Product
+
+### Markd
+
+Local-first notes for people who write. Plain Markdown files on disk, a fast editor, todos, bookmarks, and a command palette.
+
+- Demo: https://usemarkd.app
+- GitHub: https://github.com/starc007/markd
+- Stack: Tauri, TypeScript, React
 - Tags: Personal, Product
 
 ### Hydra Agent
@@ -95,7 +122,7 @@ Autonomous Uniswap v4 LP management using a multi-agent system on Cloudflare.
 
 A smart contract on Tempo that splits incoming token payments between multiple wallets based on configurable rules. Live on testnet.
 
-- GitHub: https://github.com/starc007/programmable-vas
+- GitHub: https://github.com/starc007/programmable-va
 - Demo: https://x.com/saurra3h/status/2050635146794340622?s=20
 - Stack: Solidity, Foundry, TypeScript, Cloudflare Workers, Tempo
 - Tags: Personal
