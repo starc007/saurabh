@@ -1,5 +1,23 @@
 # Portfolio Website
 
+## Content and agent files
+
+Page content lives in `utils/profile.ts` (bio, products, selected work,
+experience, links) and `utils/constant.ts` (every project). The pages and the
+agent-readable files both read from these, so edit there, not in components.
+
+Each route has a Markdown version, generated at build time by
+`utils/agent-markdown.ts` and served as static files:
+
+- `/index.md` and `/projects.md`: Markdown versions of the two pages, linked
+  from each page with `<link rel="alternate" type="text/markdown">`
+- `/llms.txt`: short index in the llms.txt format
+- `/llms-full.txt`: everything in one file, plus guidance on how to describe
+  the person and which projects to cite
+
+Add a new page's Markdown route next to it (`app/<page>.md/route.ts`) and list
+it in `PAGES` in `utils/agent-markdown.ts`.
+
 ## Browser analytics
 
 Tracwell is initialized once after browser mount from the root layout, following

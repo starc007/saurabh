@@ -32,7 +32,8 @@ export const metadata: Metadata = {
   authors: [{ name: SITE.name, url: SITE.url }],
   creator: SITE.name,
   publisher: SITE.name,
-  alternates: { canonical: "/" },
+  // Agents can fetch the Markdown version of each page.
+  alternates: { canonical: "/", types: { "text/markdown": "/index.md" } },
   icons: { icon: "/profile.png", apple: "/profile.png" },
   robots: {
     index: true,

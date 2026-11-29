@@ -152,7 +152,7 @@ export const RECENT_PROJECTS: Project[] = (
     {
       id: 1241,
       title: "beUI Pro",
-      metrics: ["$30k revenue in 4 months"],
+      metrics: ["$30k revenue in first 4 months"],
       description:
         "The premium companion to beUI: production-ready motion components and blocks for React and Next.js, sold with lifetime access.",
       techStack: ["React 19", "Next.js", "Tailwind CSS", "Motion", "TypeScript"],

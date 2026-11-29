@@ -7,12 +7,7 @@ import { RotatingWord } from "./RotatingWord";
 import { LinkButton } from "./LinkButton";
 import { HeroMist } from "./HeroMist";
 import { EASE_OUT } from "@/utils/motion";
-
-const NOW_BUILDING = [
-  { label: "dotsafe", href: "https://dotsafe.dev" },
-  { label: "Tracwell", href: "https://tracwell.app" },
-  { label: "beUI Pro", href: "https://pro.beui.dev" },
-];
+import { BIO, NOW_BUILDING } from "@/utils/profile";
 
 const fadeUp = (delay: number) => ({
   initial: { opacity: 0, y: 8 },
@@ -44,8 +39,7 @@ export default function Header() {
         />
 
         <motion.p {...fadeUp(0.5)} className="mt-6 max-w-[30rem] text-[15px] leading-[1.7] text-ink-2">
-          Design / Frontend Engineer based in India, previously at NodeOps. I ship analytics, developer
-          tools, and UI kits, and lately I&apos;m building with AI agents and payments.
+          {BIO}
         </motion.p>
 
         <motion.p {...fadeUp(0.6)} className="mt-4 flex items-center gap-2 text-[14px] text-ink-2">

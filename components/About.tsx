@@ -1,32 +1,6 @@
 import Image from "next/image";
 import CustomSection from "./CustomSection";
-
-const ROLES = [
-  {
-    company: "NodeOps",
-    role: "Frontend Engineer",
-    icon: "/companies/nodeops.png",
-    period: "2024 – 2026",
-    url: "https://nodeops.network",
-    note: "Built the Console UI from scratch and a component library shared across products. Left in Nov 2026.",
-  },
-  {
-    company: "Bitbns",
-    role: "SDE 2, Frontend",
-    icon: "/companies/bitbns.png",
-    period: "2022 – 2024",
-    url: "https://bitbns.com",
-    note: "Led the Bitdroplet DApp and built Playota, an on-chain fantasy game.",
-  },
-  {
-    company: "Linkedphone",
-    role: "Full Stack Developer",
-    period: "2021 – 2022",
-    note: "Support ticketing and real-time APIs on AWS.",
-  },
-];
-
-const STACK = ["React", "Next.js", "TypeScript", "Tailwind", "Motion", "React Native", "Swift", "Rust", "Cloudflare", "Solana", "Tempo"];
+import { ROLES, STACK } from "@/utils/profile";
 
 export default function About() {
   return (
