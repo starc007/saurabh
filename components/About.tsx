@@ -1,12 +1,13 @@
 import Image from "next/image";
 import CustomSection from "./CustomSection";
 import { ROLES, STACK } from "@/utils/profile";
+import { StaggerItem } from "./StaggerItem";
 
 export default function About() {
   return (
     <CustomSection title="Experience" id="about">
       <ol className="space-y-5">
-        {ROLES.map((r) => {
+        {ROLES.map((r, i) => {
           const name = r.url ? (
             <a href={r.url} target="_blank" rel="noopener noreferrer" className="text-link">
               {r.company}
@@ -15,7 +16,7 @@ export default function About() {
             r.company
           );
           return (
-            <li key={r.company} className="flex gap-3">
+            <StaggerItem as="li" index={i} key={r.company} className="flex gap-3">
               {r.icon ? (
                 <Image unoptimized src={r.icon} alt="" width={28} height={28} className="size-7 shrink-0 rounded-full" />
               ) : (
@@ -33,7 +34,7 @@ export default function About() {
                 </div>
                 <p className="mt-0.5 text-[12px] leading-[1.6] text-ink-2">{r.note}</p>
               </div>
-            </li>
+            </StaggerItem>
           );
         })}
       </ol>

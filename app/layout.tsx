@@ -7,6 +7,7 @@ import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { MotionProvider } from "@/components/MotionProvider";
+import { ScrollProgress } from "@/components/ScrollProgress";
 import { TracwellAnalytics } from "@/components/TracwellAnalytics";
 
 export const metadata: Metadata = {
@@ -121,6 +122,7 @@ export default function RootLayout({
         <TracwellAnalytics />
         <ThemeProvider>
           <MotionProvider>
+            <ScrollProgress />
             <main className="mx-auto max-w-160 px-4 pt-8 pb-8 sm:px-8 sm:pt-16 sm:pb-12">
               <SiteNav />
               {children}

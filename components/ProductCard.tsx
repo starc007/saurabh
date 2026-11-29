@@ -1,6 +1,7 @@
 import type { LucideIcon } from "lucide-react";
 import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/utils/cn";
+import { ParallaxShot } from "./ParallaxShot";
 
 export interface Product {
   title: string;
@@ -28,15 +29,18 @@ export function ProductCard({ product }: { product: Product }) {
             product.wide ? "px-6 pt-6 sm:px-10 sm:pt-8" : "px-5 pt-5",
           )}
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={product.image.src}
-            alt={`${product.title} website`}
-            width={product.image.width}
-            height={product.image.height}
-            loading="lazy"
-            className="product-shot block aspect-[16/9] w-full rounded-t-md border border-b-0 border-edge-subtle object-cover object-top"
-          />
+          {/* The shot hangs below the clipped frame, so the parallax never opens a gap. */}
+          <ParallaxShot distance={10}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={product.image.src}
+              alt={`${product.title} website`}
+              width={product.image.width}
+              height={product.image.height}
+              loading="lazy"
+              className="product-shot -mb-4 block aspect-[16/9] w-full rounded-t-md border border-b-0 border-edge-subtle object-cover object-top"
+            />
+          </ParallaxShot>
         </div>
       ) : (
         Icon && (

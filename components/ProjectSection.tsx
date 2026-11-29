@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 import CustomSection from "./CustomSection";
 import { SharedLayoutBg } from "./beui/SharedLayoutBg";
 import { WorkRow } from "./WorkRow";
+import { StaggerItem } from "./StaggerItem";
 import { EVERY_PROJECT, findProject } from "@/utils/constant";
 import { WORK_GROUPS } from "@/utils/profile";
 
@@ -25,12 +26,12 @@ export default function ProjectSection() {
           <div key={group.title} className="grid gap-1 sm:grid-cols-[9rem_1fr] sm:gap-6">
             <h3 className="pt-2.5 text-[12px] text-ink-3">{group.title}</h3>
             <SharedLayoutBg inset={10}>
-              {group.items.map(([title, summary]) => {
+              {group.items.map(([title, summary], i) => {
                 const project = findProject(title);
                 return project ? (
-                  <div key={title}>
+                  <StaggerItem key={title} index={i}>
                     <WorkRow project={project} summary={summary} />
-                  </div>
+                  </StaggerItem>
                 ) : null;
               })}
             </SharedLayoutBg>
