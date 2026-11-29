@@ -31,7 +31,7 @@ export default function Header() {
         <h1 className="sr-only">Saurabh Chauhan, Design / Frontend Engineer</h1>
         <TextReveal
           as="p"
-          text={["I build products", "people use and pay for."]}
+          text={["I build products", "people use and pay for"]}
           stagger={0.06}
           blur={10}
           yOffset="35%"

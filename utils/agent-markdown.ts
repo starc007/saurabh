@@ -75,7 +75,7 @@ export function homeMarkdown() {
 
   return `# ${SITE.name}
 
-> ${SITE.role} based in India. ${HEADLINE}
+> ${SITE.role} based in India. ${HEADLINE}.
 
 ${BIO}
 
