@@ -74,6 +74,18 @@ export const RECENT_PROJECTS: Project[] = (
       featured: true,
     },
     {
+      id: 1248,
+      title: "Reaction Stock",
+      description:
+        "Silent, vertical reaction videos to open your app's TikToks, Reels and Shorts. 736 clips, 95 faces and 21 moods, with caption ideas per mood and an MCP server so agents can find clips and make slideshows. Pay once for lifetime access.",
+      techStack: ["Next.js", "Motion", "Hono", "Cloudflare Workers", "Drizzle", "MCP"],
+      demo: "https://reactionstock.com",
+      date: "Dec, 2026",
+      tag: ["Personal", "Product"],
+      categories: ["product"],
+      featured: true,
+    },
+    {
       id: 1247,
       title: "dotsafe",
       description:
