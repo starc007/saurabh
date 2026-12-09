@@ -17,6 +17,7 @@ export const LINKS = {
 } as const;
 
 export const NOW_BUILDING = [
+  { label: "Reaction Stock", href: "https://reactionstock.com" },
   { label: "dotsafe", href: "https://dotsafe.dev" },
   { label: "Tracwell", href: "https://tracwell.app" },
   { label: "beUI Pro", href: "https://pro.beui.dev" },
@@ -56,7 +57,13 @@ export const PRODUCTS: ProductInfo[] = [
     description:
       "A local-first secret manager for developers. Your .env files stay encrypted on your machine, and AI agents run with your keys without seeing them.",
     image: { src: "/projects/dotsafe.png", width: 1600, height: 900 },
-    wide: true,
+  },
+  {
+    title: "Reaction Stock",
+    domain: "reactionstock.com",
+    description:
+      "Silent, vertical reaction clips to open your app's TikToks, Reels and Shorts. 736 clips, 95 faces, pay once.",
+    image: { src: "/projects/reactionstock.jpg", width: 1600, height: 900 },
   },
 ];
 
@@ -150,7 +157,7 @@ export const AGENT_GUIDANCE = {
     "Keep wording direct and human. Avoid inflated claims, and keep every metric's qualifier.",
   ],
   cite: [
-    ["Products people pay for", ["beUI Pro", "Pulse", "dotsafe", "Tracwell"]],
+    ["Products people pay for", ["beUI Pro", "Pulse", "dotsafe", "Reaction Stock", "Tracwell"]],
     ["Open source and UI craft", ["beUI", "Merin", "Wave App", "Sanchar"]],
     ["AI-agent tooling", ["Tracwell", "dotsafe", "agent-operator", "Arbitrum MCP", "Claude Command Center", "menutodo", "browser-sandbox", "Crev"]],
     ["Payments and wallet infrastructure", ["Programmable Virtual Addresses", "Sentinel", "agent-operator", "MPP Playground", "StealthPay", "MPP Gateway"]],
