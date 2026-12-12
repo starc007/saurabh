@@ -1,17 +1,15 @@
-import Header from "@/components/Header";
-import Products from "@/components/Products";
-import ProjectSection from "@/components/ProjectSection";
-import About from "@/components/About";
-import Contact from "@/components/Contact";
+import { Intro } from "@/components/home/Intro";
+import { ProductList } from "@/components/home/ProductList";
+import { WorkList } from "@/components/home/WorkList";
+import { Experience } from "@/components/home/Experience";
 
 export default function Home() {
   return (
     <>
-      <Header />
-      <Products />
-      <ProjectSection />
-      <About />
-      <Contact />
+      <Intro />
+      <ProductList />
+      <WorkList />
+      <Experience />
     </>
   );
 }
