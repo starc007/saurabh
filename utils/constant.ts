@@ -73,6 +73,18 @@ export const RECENT_PROJECTS: Project[] = (
       featured: true,
     },
     {
+      id: 1334,
+      title: "beUI Icons",
+      description:
+        "3D icons for React in glass, clay, metal, stickers and more: 2,349 SVG icons in 9 styles. Copy the SVG or install with one command, free to start with lifetime access.",
+      techStack: ["React", "SVG", "TypeScript"],
+      demo: "https://icons.beui.dev",
+      date: "Dec, 2026",
+      tag: ["Personal", "Product"],
+      categories: ["product"],
+      featured: true,
+    },
+    {
       id: 1248,
       title: "Reaction Stock",
       description:

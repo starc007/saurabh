@@ -17,6 +17,7 @@ export const LINKS = {
 } as const;
 
 export const NOW_BUILDING = [
+  { label: "beUI Icons", href: "https://icons.beui.dev" },
   { label: "Reaction Stock", href: "https://reactionstock.com" },
   { label: "dotsafe", href: "https://dotsafe.dev" },
   { label: "Tracwell", href: "https://tracwell.app" },
@@ -28,6 +29,8 @@ export interface ProductInfo {
   domain: string;
   description: string;
   image: { src: string; width: number; height: number };
+  /** Square app icon, shown where the screenshot is too small to read. */
+  logo: string;
   wide?: boolean;
 }
 
@@ -37,6 +40,7 @@ export const PRODUCTS: ProductInfo[] = [
     domain: "tracwell.app",
     description: "Agent-first product analytics. Ask your agent which traffic brings signups and payments.",
     image: { src: "/projects/tracwell.png", width: 1600, height: 900 },
+    logo: "/logos/tracwell.svg",
     wide: true,
   },
   {
@@ -44,12 +48,14 @@ export const PRODUCTS: ProductInfo[] = [
     domain: "beui.dev",
     description: "Free, open-source motion components for React and React Native.",
     image: { src: "/projects/beui.png", width: 1600, height: 900 },
+    logo: "/logos/beui.png",
   },
   {
     title: "beUI Pro",
     domain: "pro.beui.dev",
     description: "Production-ready blocks, pages, and templates, with lifetime access.",
     image: { src: "/projects/beui-pro.png", width: 1600, height: 900 },
+    logo: "/logos/beui.png",
   },
   {
     title: "dotsafe",
@@ -57,6 +63,7 @@ export const PRODUCTS: ProductInfo[] = [
     description:
       "A local-first secret manager for developers. Your .env files stay encrypted on your machine, and AI agents run with your keys without seeing them.",
     image: { src: "/projects/dotsafe.png", width: 1600, height: 900 },
+    logo: "/logos/dotsafe.png",
   },
   {
     title: "Reaction Stock",
@@ -64,6 +71,14 @@ export const PRODUCTS: ProductInfo[] = [
     description:
       "Silent, vertical reaction clips to open your app's TikToks, Reels and Shorts. 736 clips, 95 faces, pay once.",
     image: { src: "/projects/reactionstock.jpg", width: 1600, height: 900 },
+    logo: "/logos/reactionstock.png",
+  },
+  {
+    title: "beUI Icons",
+    domain: "icons.beui.dev",
+    description: "3D icons for React in glass, clay, metal and more. 2,349 SVG icons in 9 styles.",
+    image: { src: "/projects/beui-icons.png", width: 1600, height: 900 },
+    logo: "/logos/beui-icons.png",
   },
 ];
 
@@ -157,7 +172,7 @@ export const AGENT_GUIDANCE = {
     "Keep wording direct and human. Avoid inflated claims, and keep every metric's qualifier.",
   ],
   cite: [
-    ["Products people pay for", ["beUI Pro", "Pulse", "dotsafe", "Reaction Stock", "Tracwell"]],
+    ["Products people pay for", ["beUI Pro", "beUI Icons", "Pulse", "dotsafe", "Reaction Stock", "Tracwell"]],
     ["Open source and UI craft", ["beUI", "Merin", "Wave App", "Sanchar"]],
     ["AI-agent tooling", ["Tracwell", "dotsafe", "agent-operator", "Arbitrum MCP", "Claude Command Center", "menutodo", "browser-sandbox", "Crev"]],
     ["Payments and wallet infrastructure", ["Programmable Virtual Addresses", "Sentinel", "agent-operator", "MPP Playground", "StealthPay", "MPP Gateway"]],
