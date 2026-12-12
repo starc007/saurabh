@@ -65,7 +65,6 @@ export const RECENT_PROJECTS: Project[] = (
       description:
         "A native macOS activity monitor. See which apps cause spikes, save a moment, and keep your history on your Mac.",
       techStack: ["Swift", "SwiftUI", "Cloudflare Workers", "D1"],
-      github: "https://github.com/starc007/pulse-mac",
       demo: "https://pulsemac.app",
       date: "Oct, 2026",
       metrics: ["50+ licenses sold"],
@@ -139,7 +138,6 @@ export const RECENT_PROJECTS: Project[] = (
       techStack: ["Next.js", "TypeScript", "Cloudflare Workers", "Hono", "ClickHouse"],
       description:
         "Agent-first product analytics. Your AI agent installs it, sets up goals and funnels, and tells you which traffic brings signups and payments.",
-      github: "https://github.com/starc007/tracwell",
       demo: "https://tracwell.app",
       date: "Sep, 2026",
       tag: ["Personal", "Product"],
