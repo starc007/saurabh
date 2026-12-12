@@ -15,6 +15,8 @@
   --ink-3: light-dark(#7d7c78, #8c8b87);
   --accent: light-dark(#ff7038, #ff7a47);
   --accent-bg: light-dark(#ffe9e0, #3b2218);
+  /* The active pill in a track: lighter than the track in both themes, so it reads as raised. */
+  --thumb: light-dark(#fbfbfa, #343432);
   /* Fine lines and dots that sit on the canvas or desk. */
   --hairline: light-dark(rgb(0 0 0 / .06), rgb(255 255 255 / .08));
   --dot: light-dark(rgb(0 0 0 / .11), rgb(255 255 255 / .07));
@@ -84,7 +86,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .nav-tabs { display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--canvas-raised); }
 .nav-tab { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; color: var(--ink-2); transition: color 160ms ease; }
 .nav-tab[aria-current="page"] { color: var(--ink); }
-.nav-tab-indicator { position: absolute; inset: 0; border-radius: inherit; background: var(--canvas); box-shadow: 0 0 0 1px var(--edge); pointer-events: none; }
+.nav-tab-indicator { position: absolute; inset: 0; border-radius: inherit; background: var(--thumb); box-shadow: 0 0 0 1px var(--edge); pointer-events: none; }
 .nav-tab-label { position: relative; }
 .icon-button { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 999px; color: var(--ink-2); transition: background-color 160ms ease, color 160ms ease, transform 120ms ease; }
 .icon-button:active { transform: scale(.96); }
