@@ -5,6 +5,7 @@ import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { EVERY_PROJECT, type Project, type ProjectCategory } from "@/utils/constant";
 import ProjectItem from "@/components/ProjectItem";
 import { ProjectSearch } from "@/components/ProjectSearch";
+import { ActivityMap } from "@/components/projects/ActivityMap";
 import { layer } from "@/utils/layer";
 import { Tabs, TabsList, TabsTrigger } from "@/components/beui/Tabs";
 import { trackProjectFilterApplied } from "@/utils/analytics";
@@ -27,6 +28,15 @@ const searchText = (p: Project) =>
 
 // Short, no springs: list reflow should feel quick, not bouncy.
 const ROW = { duration: 0.22, ease: EASE_OUT };
+
+const compact = (n: number) => new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 0 }).format(n).toLowerCase();
+
+const STATS = [
+  { label: "Shipped", value: String(EVERY_PROJECT.length) },
+  { label: "Products", value: String(EVERY_PROJECT.filter(inFilter("product")).length) },
+  { label: "Open source", value: String(EVERY_PROJECT.filter((p) => p.githubLink?.includes("github.com")).length) },
+  { label: "Users", value: `${compact(EVERY_PROJECT.reduce((sum, p) => sum + (p.users ?? 0), 0))}+` },
+];
 
 export default function ProjectPage() {
   const [filter, setFilter] = useState<FilterValue>("all");
@@ -57,6 +67,15 @@ export default function ProjectPage() {
     return () => clearTimeout(t);
   }, []);
 
+  // From the activity map: clear anything hiding that year, then bring its group into view.
+  const pickYear = (year: string) => {
+    setFilter("all");
+    setQuery("");
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => document.getElementById(`year-${year}`)?.scrollIntoView({ behavior: "smooth", block: "start" })),
+    );
+  };
+
   const previousFilter = useRef(filter);
   useEffect(() => {
     // Record the committed filter result, skipping initial mount and reselection.
@@ -80,7 +99,21 @@ export default function ProjectPage() {
         </div>
       </div>
 
-      <div {...layer("Filters", "frame", 0.42)} className="-mx-5 mt-4 overflow-x-auto px-5 [scrollbar-width:none] sm:mx-0 sm:px-0">
+      <dl {...layer("Stats", "frame", 0.34)} className="mt-6 grid grid-cols-2 rounded-2xl border border-edge sm:grid-cols-4">
+        {STATS.map((s, i) => (
+          <div
+            key={s.label}
+            className={`px-4 py-3 ${i % 2 ? "border-l border-edge" : ""} ${i > 1 ? "border-t border-edge sm:border-t-0" : ""} ${i === 2 ? "sm:border-l" : ""}`}
+          >
+            <dt className="font-mono text-[10px] uppercase tracking-[0.06em] text-ink-3">{s.label}</dt>
+            <dd className="font-display mt-1 text-[22px] font-medium leading-none tracking-[-0.03em] tabular-nums">{s.value}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <ActivityMap onPickYear={pickYear} />
+
+      <div {...layer("Filters", "frame", 0.42)} className="-mx-5 mt-6 overflow-x-auto px-5 [scrollbar-width:none] sm:mx-0 sm:px-0">
         <Tabs value={filter} onValueChange={(v) => setFilter(v as FilterValue)}>
           <TabsList>
             {FILTERS.map(({ value, label }) => (
@@ -108,9 +141,11 @@ export default function ProjectPage() {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={ROW}
-                className="pt-8"
+                id={`year-${year}`}
+                className="scroll-mt-14 pt-6"
               >
-                <h2 className="mb-1.5 flex items-baseline justify-between font-mono text-[11px] uppercase tracking-[0.04em] text-ink-3">
+                {/* Sticks under the top bar while its year scrolls past. */}
+                <h2 className="sticky top-11 z-10 -mx-1 mb-0.5 flex items-baseline justify-between bg-canvas px-1 py-2 font-mono text-[11px] uppercase tracking-[0.04em] text-ink-3">
                   {year}
                   <span>{String(projects.length).padStart(2, "0")}</span>
                 </h2>
