@@ -16,7 +16,7 @@ export function Toast({ message }: { message: string | null }) {
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             exit={{ opacity: 0, y: 12, filter: "blur(4px)" }}
             transition={{ duration: 0.22, ease: EASE_OUT }}
-            className="flex items-center gap-2 rounded-full bg-accent px-3.5 py-2 text-[12.5px] font-medium text-canvas"
+            className="flex items-center gap-2 rounded-full bg-ink px-3.5 py-2 text-[12.5px] font-medium text-canvas"
           >
             <Check size={14} strokeWidth={2.25} aria-hidden="true" />
             {message}

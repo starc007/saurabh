@@ -1,13 +1,24 @@
 import type { Metadata, Viewport } from "next";
 import { SITE } from "@/utils/site";
-import { GeistSans } from "geist/font/sans";
-import { GeistMono } from "geist/font/mono";
+import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { GeistPixelSquare } from "geist/font/pixel";
+
+// Same families as the ui-components repo: Inter for UI, Plus Jakarta Sans for headings, JetBrains Mono for code.
+const inter = Inter({ subsets: ["latin"], variable: "--font-ui" });
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-head" });
+const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-code" });
 import "./globals.css";
 import Footer from "@/components/Footer";
-import SiteNav from "@/components/SiteNav";
+import { ContactCard } from "@/components/ContactCard";
 import { MotionProvider } from "@/components/MotionProvider";
-import { ScrollProgress } from "@/components/ScrollProgress";
 import { PageTransitions } from "@/components/PageTransitions";
+import { InspectProvider } from "@/components/inspect/InspectProvider";
+import { TopBar } from "@/components/inspect/TopBar";
+import { LayersPanel } from "@/components/inspect/LayersPanel";
+import { InspectPanel } from "@/components/inspect/InspectPanel";
+import { Terminal } from "@/components/inspect/Terminal";
+import { FrameLabel } from "@/components/inspect/FrameLabel";
+import { Board } from "@/components/inspect/Board";
 import { CommandMenu } from "@/components/CommandMenu";
 import { TracwellAnalytics } from "@/components/TracwellAnalytics";
 
@@ -63,9 +74,16 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0f0f0f",
-  colorScheme: "dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fbfbfa" },
+    { media: "(prefers-color-scheme: dark)", color: "#191918" },
+  ],
+  colorScheme: "light dark",
 };
+
+// Applies a saved theme before first paint, so there's no flash. First-party and tiny; without it
+// (or without JavaScript) the site follows the system setting through CSS light-dark().
+const THEME_SCRIPT = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
 
 // Structured data so search engines tie the site, the person and the profiles together.
 const jsonLd = {
@@ -111,23 +129,34 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    // The theme script sets data-theme before React hydrates, so that one attribute may differ.
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       </head>
       <body
-        className={`${GeistSans.variable} ${GeistMono.variable} antialiased relative min-h-screen bg-canvas text-ink`}
+        className={`${inter.variable} ${jakarta.variable} ${jetbrains.variable} ${GeistPixelSquare.variable} antialiased relative min-h-screen bg-desk text-ink`}
       >
         <TracwellAnalytics />
         <MotionProvider>
           <PageTransitions>
-            <ScrollProgress />
-            <main className="mx-auto max-w-160 px-4 pt-8 pb-8 sm:px-8 sm:pt-16 sm:pb-12">
-              <SiteNav />
-              {children}
-              <Footer />
-            </main>
-            <CommandMenu />
+            <InspectProvider>
+              <TopBar />
+              <LayersPanel />
+              <InspectPanel />
+              <Terminal />
+              {/* The page is drawn as a frame on a desk, between the two panels. */}
+              <main className="desk min-h-screen px-3 pb-12 pt-16 sm:px-6 sm:pt-20 min-[1200px]:px-[264px]">
+                <FrameLabel />
+                <Board>
+                  {children}
+                  <ContactCard />
+                  <Footer />
+                </Board>
+              </main>
+              <CommandMenu />
+            </InspectProvider>
           </PageTransitions>
         </MotionProvider>
       </body>

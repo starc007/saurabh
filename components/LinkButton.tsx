@@ -1,11 +1,7 @@
 import type { ReactNode } from "react";
 import { cn } from "@/utils/cn";
 
-const VARIANTS = {
-  primary: "bg-accent text-canvas hover:opacity-90",
-  outline: "border border-edge text-ink hover:bg-canvas-raised",
-} as const;
-
+/** A link styled as a button. Styles live in globals.css (.btn) so plain buttons can share them. */
 export function LinkButton({
   href,
   variant = "outline",
@@ -13,7 +9,7 @@ export function LinkButton({
   className,
 }: {
   href: string;
-  variant?: keyof typeof VARIANTS;
+  variant?: "primary" | "outline";
   children: ReactNode;
   className?: string;
 }) {
@@ -23,11 +19,7 @@ export function LinkButton({
       href={href}
       target={external ? "_blank" : undefined}
       rel={external ? "noopener noreferrer" : undefined}
-      className={cn(
-        "inline-flex h-8 items-center gap-1.5 rounded-full px-3.5 text-[13px] font-medium transition-[background-color,opacity,transform] duration-150 ease-out active:scale-[0.97]",
-        VARIANTS[variant],
-        className,
-      )}
+      className={cn("btn", variant === "primary" ? "btn-primary" : "btn-outline", className)}
     >
       {children}
     </a>

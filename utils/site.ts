@@ -6,7 +6,7 @@ export const SITE = {
   oneLine: "Design / Frontend Engineer based in India, previously at NodeOps.",
   title: "Saurabh Chauhan · Design / Frontend Engineer",
   description:
-    "Saurabh Chauhan is a design and frontend engineer based in India, building Tracwell, beUI, beUI Pro, dotsafe and Reaction Stock: product analytics, motion UI kits, developer tools and app marketing videos.",
+    "Saurabh Chauhan is a design and frontend engineer based in India, building Tracwell, beUI, beUI Pro, beUI Icons, dotsafe and Reaction Stock: product analytics, motion UI kits, icons, developer tools and app marketing videos.",
   twitter: "@saurra3h",
   email: "saurabh10102@gmail.com",
   sameAs: [

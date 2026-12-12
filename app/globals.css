@@ -1,29 +1,43 @@
 @import "tailwindcss";
 
-/* Dark only. */
+/* The site is drawn as a design file: a desk, a board on it. Every token is light-dark(), so the
+   theme follows the system, or html[data-theme] when the visitor picked one (set before paint). */
 :root {
-  color-scheme: dark;
-  --canvas: #0f0f0f;
-  --canvas-raised: #1c1c1c;
-  --canvas-sunken: #0a0a0a;
-  --edge: #2a2a2a;
-  --edge-subtle: #202020;
-  --ink: #ededed;
-  --ink-2: #a3a3a3;
-  --ink-3: #737373;
-  --accent: #e5e5e5;
-  --accent-bg: #222222;
-  --mist-bg: #0d0d0d;
-  --mist-1: #a3a3a3;
-  --mist-2: #5c5c5c;
-  --mist-3: #2e2e2e;
-  --mist-4: #111111;
-  --metal-bg: #3a3a3a;
-  --metal-1: #b3b3b3;
-  --metal-2: #ffffff;
-  --metal-3: #7a7a7a;
+  color-scheme: light dark;
+  --desk: light-dark(#e7e6e2, #0f0f0e);
+  --canvas: light-dark(#fbfbfa, #191918);
+  --canvas-raised: light-dark(#f2f1ee, #232322);
+  --canvas-sunken: light-dark(#ecebe7, #1f1f1e);
+  --edge: light-dark(#e4e3df, #2d2d2b);
+  --edge-subtle: light-dark(#eeede9, #242423);
+  --ink: light-dark(#141414, #ededeb);
+  --ink-2: light-dark(#6c6c69, #a5a4a0);
+  --ink-3: light-dark(#7d7c78, #8c8b87);
+  --accent: light-dark(#ff7038, #ff7a47);
+  --accent-bg: light-dark(#ffe9e0, #3b2218);
+  /* Fine lines and dots that sit on the canvas or desk. */
+  --hairline: light-dark(rgb(0 0 0 / .06), rgb(255 255 255 / .08));
+  --dot: light-dark(rgb(0 0 0 / .11), rgb(255 255 255 / .07));
+  /* The primary button is ink on canvas, so it flips with the theme. */
+  --btn-hover: light-dark(#2b2b2a, #d4d3cf);
+  --btn-chip-bg: light-dark(rgb(255 255 255 / .13), rgb(0 0 0 / .08));
+  --btn-chip-fg: light-dark(rgb(255 255 255 / .72), rgb(0 0 0 / .6));
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+/* While the theme flips, skip transitions so every surface changes in the same frame. */
+:root[data-theme-switching] *, :root[data-theme-switching] *::before, :root[data-theme-switching] *::after { transition: none !important; }
+
+/* Theme button: the icon shows the theme you'd switch to. */
+.theme-sun { display: none; }
+:root[data-theme="dark"] .theme-sun { display: block; }
+:root[data-theme="dark"] .theme-moon { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-sun { display: block; }
+  :root:not([data-theme="light"]) .theme-moon { display: none; }
 }
 @theme inline {
+  --color-desk: var(--desk);
   --color-canvas: var(--canvas);
   --color-canvas-raised: var(--canvas-raised);
   --color-canvas-sunken: var(--canvas-sunken);
@@ -34,101 +48,133 @@
   --color-ink-3: var(--ink-3);
   --color-accent: var(--accent);
   --color-accent-bg: var(--accent-bg);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* beUI theme tokens (components/beui), mapped to the site's palette. Primary is ink, like the CTAs. */
+  --color-card: var(--canvas-raised);
+  --color-primary: var(--ink);
+  --color-primary-foreground: var(--canvas);
+  --color-foreground: var(--ink);
+  --color-muted-foreground: var(--ink-2);
+  --color-border: var(--edge);
+  --color-ring: var(--accent);
+  --font-sans: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-code), ui-monospace, monospace;
+  --font-display: var(--font-head), var(--font-ui), ui-sans-serif, system-ui, sans-serif;
+  --font-pixel: var(--font-geist-pixel-square);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
-  background: var(--canvas);
+  background: var(--desk);
   color: var(--ink);
-  font-family: var(--font-geist-sans), sans-serif;
+  font-family: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
+/* Headings use Plus Jakarta Sans, whose word space is narrow; open it a little. */
+h1, h2, h3, .font-display { font-family: var(--font-head), var(--font-ui), sans-serif; word-spacing: 0.08em; }
 ::selection { background: var(--accent-bg); color: var(--ink); }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 
-/* Nav */
-/* Sticky header; SiteNav compacts it with scroll-linked transforms. */
-.profile-header { position: sticky; top: 12px; z-index: 40; display: flex; align-items: center; gap: 12px; margin-bottom: 40px; }
-.nav-glass { background: color-mix(in oklab, var(--canvas) 72%, transparent); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); }
-.profile-avatar { flex-shrink: 0; }
-.profile-avatar img { border-radius: 999px; }
-/* Tight line heights keep the name and role reading as one unit. */
-.profile-name { display: block; font-size: 14px; font-weight: 500; line-height: 1.25; letter-spacing: -.02em; }
-.profile-role { margin-top: 1px; font-size: 12px; line-height: 1.3; color: var(--ink-2); white-space: nowrap; }
-/* Only the narrowest phones lack room for the role next to the nav. */
-@media (max-width: 340px) { .profile-role { display: none; } }
-.profile-nav { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+/* Desk: a faint dot grid behind the board. */
+.desk { background-image: radial-gradient(var(--dot) 1px, transparent 1.2px); background-size: 20px 20px; }
+
+/* Nav tabs in the top bar. */
 .nav-tabs { display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--canvas-raised); }
-.nav-tab { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; color: var(--ink-2); transition: color 160ms ease; }
+.nav-tab { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; color: var(--ink-2); transition: color 160ms ease; }
 .nav-tab[aria-current="page"] { color: var(--ink); }
-.nav-tab-indicator { position: absolute; inset: 0; border-radius: inherit; background: var(--canvas); pointer-events: none; }
+.nav-tab-indicator { position: absolute; inset: 0; border-radius: inherit; background: var(--canvas); box-shadow: 0 0 0 1px var(--edge); pointer-events: none; }
 .nav-tab-label { position: relative; }
-.icon-button { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 999px; color: var(--ink-3); transition: background-color 160ms ease, color 160ms ease, transform 120ms ease; }
+.icon-button { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 999px; color: var(--ink-2); transition: background-color 160ms ease, color 160ms ease, transform 120ms ease; }
 .icon-button:active { transform: scale(.96); }
+
+/* Buttons. Primary is a black pill with a soft top highlight. */
+.btn { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 14px; border-radius: 999px; font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color 160ms ease, box-shadow 160ms ease, transform 120ms ease; }
+.btn:active { transform: scale(.97); }
+.btn-primary { background: var(--ink); color: var(--canvas); box-shadow: inset 0 1px 0 rgb(255 255 255 / .14), 0 1px 2px rgb(0 0 0 / .16); }
+.btn-outline { background: var(--canvas); color: var(--ink); box-shadow: inset 0 0 0 1px var(--edge); }
+.btn-chip { display: inline-flex; align-items: center; height: 18px; padding: 0 6px; margin-right: -4px; border-radius: 999px; background: var(--btn-chip-bg); color: var(--btn-chip-fg); font: 10px var(--font-code), monospace; }
+
+/* Product cards: border-only, tinted with the product's brand color on hover. */
+.product-card { box-shadow: inset 0 0 0 1px var(--edge); transition: box-shadow 220ms ease; }
+
+/* Projects activity map: a month cell lifts its ring when hovered or focused. */
+.activity-cell { transition: box-shadow 160ms ease; }
+.activity-cell[data-on], .activity-cell:focus-visible { box-shadow: 0 0 0 1.5px var(--ink); outline: none; }
+
+/* "Building" row in the intro: app icons, one opens at a time to show its name. */
+.now-item { background: var(--canvas); box-shadow: inset 0 0 0 1px var(--edge); transition: box-shadow 200ms ease, background-color 200ms ease; }
+.now-item img { filter: grayscale(1); opacity: .6; transition: filter 140ms ease, opacity 140ms ease; }
+.now-item.is-open img { transition-duration: 260ms; }
+.now-item.is-open { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand) 12%, var(--edge)), 0 1px 2px rgb(0 0 0 / .05); }
+/* The open pill's border: a comet in the product's brand colors running around the edge. */
+@property --sweep-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes sweep { to { --sweep-angle: 360deg; } }
+.now-item::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none;
+  background: conic-gradient(from var(--sweep-angle), var(--brand-stops));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: 0; transition: opacity 120ms ease;
+  animation: sweep 2.6s linear infinite;
+}
+.now-item.is-open::before { opacity: .4; transition-duration: 300ms; }
+.now-item.is-open img { filter: none; opacity: 1; }
+/* Closing is quicker than opening, so two pills never read as open at once. */
+.now-label { grid-template-columns: 0fr; opacity: 0; transition: grid-template-columns 240ms cubic-bezier(.16,1,.3,1), opacity 90ms ease; }
+.now-item.is-open .now-label { grid-template-columns: 1fr; opacity: 1; transition: grid-template-columns 360ms cubic-bezier(.16,1,.3,1), opacity 260ms ease 80ms; }
+@media (prefers-reduced-motion: reduce) {
+  .now-label, .now-item.is-open .now-label, .now-item img { transition: none; }
+  .now-item::before { animation: none; background: var(--brand); opacity: 0; }
+  .now-item.is-open::before { opacity: .3; }
+}
 
 /* Links */
 .text-link { display: inline-flex; align-items: center; gap: 4px; transition: color 160ms ease; }
 .text-link svg { flex-shrink: 0; transition: transform 200ms cubic-bezier(.16,1,.3,1); }
-
-/* Shader fields */
-/* Hero mist: full bleed, melting into the page at the bottom. */
-.hero-field {
-  /* Quieter behind the nav, full in the middle, gone by the products. */
-  -webkit-mask-image: linear-gradient(to bottom, rgb(0 0 0 / .35) 0%, rgb(0 0 0 / .5) 25%, #000 45%, #000 60%, transparent 96%);
-  mask-image: linear-gradient(to bottom, rgb(0 0 0 / .35) 0%, rgb(0 0 0 / .5) 25%, #000 45%, #000 60%, transparent 96%);
-}
-
-/* Cursor spotlight on card borders */
-.spotlight::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  padding: 1px;
-  border-radius: inherit;
-  background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), var(--accent), transparent 70%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 300ms ease-out;
-}
-@media (hover: hover) and (pointer: fine) {
-  .spotlight:hover::before { opacity: 1; }
-}
-
-/* Live dot */
-@keyframes ping { 0% { transform: scale(1); opacity: .5; } 80%, 100% { transform: scale(2.4); opacity: 0; } }
-.live-ping { animation: ping 1.8s cubic-bezier(.16,1,.3,1) infinite; }
-
-/* Product cards */
-.product-shot { transform: translateY(6px); transition: transform 320ms cubic-bezier(.16,1,.3,1); }
-.product-arrow, .work-arrow { transition: transform 220ms cubic-bezier(.16,1,.3,1), opacity 220ms ease; }
-.work-arrow { opacity: 0; transform: translate(-3px, 3px); }
+.work-arrow { transition: transform 220ms cubic-bezier(.16,1,.3,1), opacity 220ms ease; opacity: 0; transform: translate(-3px, 3px); }
 
 @media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover { background: var(--btn-hover); }
+  .btn-outline:hover { background: var(--canvas-raised); }
   .text-link:hover { color: var(--accent); }
   .text-link:hover svg { transform: translate(1px, -1px); }
   .nav-tab:hover { color: var(--ink); }
   .icon-button:hover { background: var(--canvas-raised); color: var(--ink); }
-  .product-card:hover .product-shot { transform: translateY(0); }
-  .product-card:hover .product-arrow { transform: translate(2px, -2px); }
-  .work-row:hover .work-arrow, .project-row:hover .work-arrow { opacity: 1; transform: translate(0, 0); }
-  .project-row:hover { background: var(--canvas-raised); }
+  .row-link:hover .row-title { color: var(--accent); }
+  .row-link:hover .work-arrow { opacity: 1; transform: translate(0, 0); }
+  .product-card:hover { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand) 35%, var(--edge)); }
+  .product-card:hover .work-arrow { opacity: 1; transform: translate(0, 0); }
 }
 @media (hover: none) { .work-arrow { opacity: 1; transform: none; } }
 
-/* Command menu: borderless panel, lifted a step off the page. */
-.command-panel { background: #181818; }
-.command-key { background: #242424; }
-.command-active { background: #222222; }
+/* Load: each layer on the board starts as a grey wireframe block, then renders.
+   Pure CSS, so it plays without JavaScript too. --d staggers the layers. */
+.board [data-layer] { position: relative; }
+.board [data-layer]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  background: var(--canvas-sunken);
+  box-shadow: inset 0 0 0 1px var(--edge);
+  transform-origin: right;
+  animation: layer-render 700ms cubic-bezier(.16,1,.3,1) both;
+  animation-delay: var(--d, 0s);
+  pointer-events: none;
+}
+@keyframes layer-render { 0%, 30% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+.board [data-layer][data-instant]::after { display: none; }
+
+/* Inspect: a value flashes the accent when it changes. */
+@keyframes value-flash { from { color: var(--accent); } }
+.value-flash { animation: value-flash 600ms ease-out both; }
+
+/* Command menu: a light panel, lifted a step off the page. */
+.command-panel { background: var(--canvas); box-shadow: 0 0 0 1px var(--edge), 0 24px 60px -24px rgb(0 0 0 / .25); }
+.command-key { background: var(--canvas-raised); }
+.command-active { background: var(--canvas-raised); }
 /* Rows fade out at the list's top and bottom edges instead of hitting a divider. */
 .command-list {
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14px, #000 calc(100% - 18px), transparent 100%);
@@ -137,10 +183,12 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 }
 .command-list::-webkit-scrollbar { display: none; }
 
-/* View transitions: html[data-vt="page"] is set by PageTransitions. */
+/* View transitions: html[data-vt="page"] is set by PageTransitions.
+   The tool chrome stays put as its own layers while the board changes. */
 html[data-vt] *, html[data-vt] *::before, html[data-vt] *::after { transition: none !important; }
-/* Pages: the nav stays put as its own layer while the page lifts out and the next one rises in. */
-html[data-vt="page"] .profile-header { view-transition-name: site-nav; }
+html[data-vt="page"] .tool-bar { view-transition-name: tool-bar; }
+html[data-vt="page"] .layers-panel { view-transition-name: layers-panel; }
+html[data-vt="page"] .inspect-panel { view-transition-name: inspect-panel; }
 html[data-vt="page"]::view-transition-old(root) { animation: page-out 180ms cubic-bezier(0.4, 0, 1, 1) both; }
 html[data-vt="page"]::view-transition-new(root) { animation: page-in 360ms cubic-bezier(0.16, 1, 0.3, 1) both; }
 @keyframes page-out { to { opacity: 0; transform: translateY(-6px); filter: blur(3px); } }
@@ -155,4 +203,11 @@ html[data-vt="page"]::view-transition-new(root) { animation: page-in 360ms cubic
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
+  /* With animation off the wireframe cover would never clear, so drop it. */
+  .board [data-layer]::after { display: none; }
 }
+
+/* Inspect tools: Select and Text take over clicks on the board, so links show the tool's cursor. */
+.board[data-tool="select"], .board[data-tool="select"] * { cursor: default; }
+.board[data-tool="text"], .board[data-tool="text"] * { cursor: text; }
+.board [data-editing] { outline: 1.5px solid var(--accent); outline-offset: 2px; border-radius: 2px; cursor: text; }

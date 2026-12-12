@@ -1,8 +1,7 @@
 import { LINKS as PROFILE } from "@/utils/profile";
-import { FooterWordmark } from "./FooterWordmark";
+import { layer } from "@/utils/layer";
 
 const LINKS = [
-  { href: `mailto:${PROFILE.email}`, label: "Email" },
   { href: PROFILE.github, label: "GitHub" },
   { href: PROFILE.x, label: "X" },
   { href: PROFILE.linkedin, label: "LinkedIn" },
@@ -10,24 +9,19 @@ const LINKS = [
 
 export default function Footer() {
   return (
-    <footer>
-      <div className="flex flex-wrap items-center justify-between gap-4 border-t border-edge pt-5 text-[12px] text-ink-2">
-        <p>© {new Date().getFullYear()} Saurabh Chauhan</p>
-        <div className="flex items-center gap-4">
-          {LINKS.map(({ href, label }) => (
-            <a
-              key={label}
-              href={href}
-              target={href.startsWith("http") ? "_blank" : undefined}
-              rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-              className="text-link"
-            >
-              {label}
-            </a>
-          ))}
-        </div>
-      </div>
-      <FooterWordmark />
+    <footer
+      {...layer("Footer", "text", 1)}
+      className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-edge pt-4 text-[12px] text-ink-2"
+    >
+      <p>© {new Date().getFullYear()} Saurabh Chauhan</p>
+      {LINKS.map(({ href, label }) => (
+        <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="text-link">
+          {label}
+        </a>
+      ))}
+      <a href={`mailto:${PROFILE.email}`} className="text-link sm:ml-auto">
+        {PROFILE.email}
+      </a>
     </footer>
   );
 }
