@@ -159,7 +159,7 @@ export const RECENT_PROJECTS: Project[] = (
     {
       id: 1240,
       title: "beUI",
-      users: 220000,
+      users: 250000,
       metrics: ["3.2M+ page views"],
       description:
         "A free, open-source motion component library for React and Next.js. Ships polished primitives and product-ready blocks through shadcn-compatible registry endpoints, with agent-friendly docs and install routes.",
