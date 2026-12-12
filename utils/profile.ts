@@ -31,6 +31,8 @@ export interface ProductInfo {
   image: { src: string; width: number; height: number };
   /** Square app icon, shown where the screenshot is too small to read. */
   logo: string;
+  /** Brand colors, first is the main one. Used for the animated border in "Building". */
+  brand: string[];
   wide?: boolean;
 }
 
@@ -41,6 +43,7 @@ export const PRODUCTS: ProductInfo[] = [
     description: "Agent-first product analytics. Ask your agent which traffic brings signups and payments.",
     image: { src: "/projects/tracwell.png", width: 1600, height: 900 },
     logo: "/logos/tracwell.svg",
+    brand: ["#357dff", "#8cb4ff"],
     wide: true,
   },
   {
@@ -49,6 +52,7 @@ export const PRODUCTS: ProductInfo[] = [
     description: "Free, open-source motion components for React and React Native.",
     image: { src: "/projects/beui.png", width: 1600, height: 900 },
     logo: "/logos/beui.png",
+    brand: ["#141414"],
   },
   {
     title: "beUI Pro",
@@ -56,6 +60,7 @@ export const PRODUCTS: ProductInfo[] = [
     description: "Production-ready blocks, pages, and templates, with lifetime access.",
     image: { src: "/projects/beui-pro.png", width: 1600, height: 900 },
     logo: "/logos/beui.png",
+    brand: ["#141414"],
   },
   {
     title: "dotsafe",
@@ -64,6 +69,7 @@ export const PRODUCTS: ProductInfo[] = [
       "A local-first secret manager for developers. Your .env files stay encrypted on your machine, and AI agents run with your keys without seeing them.",
     image: { src: "/projects/dotsafe.png", width: 1600, height: 900 },
     logo: "/logos/dotsafe.png",
+    brand: ["#a3e635"],
   },
   {
     title: "Reaction Stock",
@@ -72,6 +78,7 @@ export const PRODUCTS: ProductInfo[] = [
       "Silent, vertical reaction clips to open your app's TikToks, Reels and Shorts. 736 clips, 95 faces, pay once.",
     image: { src: "/projects/reactionstock.jpg", width: 1600, height: 900 },
     logo: "/logos/reactionstock.png",
+    brand: ["#2563eb"],
   },
   {
     title: "beUI Icons",
@@ -79,6 +86,7 @@ export const PRODUCTS: ProductInfo[] = [
     description: "3D icons for React in glass, clay, metal and more. 2,349 SVG icons in 9 styles.",
     image: { src: "/projects/beui-icons.png", width: 1600, height: 900 },
     logo: "/logos/beui-icons.png",
+    brand: ["#3b82f6", "#14b8a6", "#f43f5e", "#f97316"],
   },
 ];
 

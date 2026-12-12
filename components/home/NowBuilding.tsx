@@ -6,6 +6,16 @@ import { NOW_BUILDING, PRODUCTS } from "@/utils/profile";
 import { layer } from "@/utils/layer";
 
 const ITEMS = NOW_BUILDING.map((n) => ({ ...n, product: PRODUCTS.find((p) => p.title === n.label) }));
+
+/**
+ * Color stops for the comet of brand colors that runs around the open pill's border. Only the stops
+ * go inline: the angle must stay in CSS (.now-item::before), or it resolves once and never moves.
+ */
+function sweepStops(colors: string[] = ["#141414"]) {
+  const tail = 40;
+  const stops = colors.map((c, i) => `${c} ${tail + ((100 - tail) * (i + 1)) / colors.length}%`);
+  return `transparent 0% ${tail}%, ${stops.join(", ")}`;
+}
 const EVERY_MS = 3200;
 
 /**
@@ -39,7 +49,13 @@ export function NowBuilding() {
                 onPointerEnter={() => setHovered(i)}
                 onFocus={() => setHovered(i)}
                 onBlur={() => setHovered(null)}
-                className={cn("now-item flex h-8 items-center rounded-full p-1", open && "is-open")}
+                style={
+                  {
+                    "--brand": item.product?.brand[0] ?? "#141414",
+                    "--brand-stops": sweepStops(item.product?.brand),
+                  } as React.CSSProperties
+                }
+                className={cn("now-item relative flex h-8 items-center rounded-full p-1", open && "is-open")}
               >
                 {item.product && (
                   // eslint-disable-next-line @next/next/no-img-element
