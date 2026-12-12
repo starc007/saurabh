@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { cn } from "@/utils/cn";
 import { NOW_BUILDING, PRODUCTS } from "@/utils/profile";
 import { layer } from "@/utils/layer";
@@ -28,6 +28,28 @@ export function NowBuilding() {
   const [hovered, setHovered] = useState<number | null>(null);
   const active = hovered ?? auto;
 
+  // Opening a pill widens it and slides its neighbours under a resting cursor. So hover follows
+  // real pointer movement only (not pointerenter, which fires when an icon slides underneath), and
+  // waits a beat on the new icon so a quick pass over the row doesn't flick through every item.
+  const pending = useRef<{ index: number; timer: number } | null>(null);
+  const cancelPending = () => {
+    if (pending.current) window.clearTimeout(pending.current.timer);
+    pending.current = null;
+  };
+  const hoverIntent = (index: number) => {
+    if (index === hovered) return cancelPending();
+    if (pending.current?.index === index) return;
+    cancelPending();
+    pending.current = {
+      index,
+      timer: window.setTimeout(() => {
+        pending.current = null;
+        setHovered(index);
+      }, 120),
+    };
+  };
+  useEffect(() => cancelPending, []);
+
   useEffect(() => {
     if (hovered !== null) return;
     const t = setInterval(() => setAuto((i) => (i + 1) % ITEMS.length), EVERY_MS);
@@ -37,7 +59,13 @@ export function NowBuilding() {
   return (
     <div {...layer("Now building", "component", 0.5)} className="mt-5 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
       <p className="font-mono text-[10.5px] uppercase tracking-[0.06em] text-ink-3">Building</p>
-      <ul className="flex items-center gap-1.5" onPointerLeave={() => setHovered(null)}>
+      <ul
+        className="flex items-center gap-1.5"
+        onPointerLeave={() => {
+          cancelPending();
+          setHovered(null);
+        }}
+      >
         {ITEMS.map((item, i) => {
           const open = i === active;
           return (
@@ -46,7 +74,7 @@ export function NowBuilding() {
                 href={item.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                onPointerEnter={() => setHovered(i)}
+                onPointerMove={(e) => e.pointerType === "mouse" && hoverIntent(i)}
                 onFocus={() => setHovered(i)}
                 onBlur={() => setHovered(null)}
                 style={
