@@ -4,6 +4,7 @@ import { Tooltip } from "../beui/Tooltip";
 import { EVERY_PROJECT, findProject } from "@/utils/constant";
 import { WORK_GROUPS } from "@/utils/profile";
 import { layer } from "@/utils/layer";
+import { getProjectMetrics } from "@/utils/project-metrics";
 import { SectionLabel } from "./SectionLabel";
 
 export function WorkList() {
@@ -27,6 +28,7 @@ export function WorkList() {
             const project = findProject(title);
             const source = project?.githubLink;
             const href = project?.demoLink || source;
+            const metric = project ? getProjectMetrics(project)[0] : undefined;
             // The title link stretches over the row, so the row is one click target; the source button sits above it.
             return (
               <div key={title} className={`${href ? "row-link" : ""} relative flex items-center gap-3 py-0.5`}>
@@ -43,6 +45,11 @@ export function WorkList() {
                   <span className="shrink-0 text-[13px] text-ink">{title}</span>
                 )}
                 <span className="min-w-0 flex-1 truncate text-[12px] text-ink-2">{summary}</span>
+                {metric && (
+                  <span className="flex h-5 shrink-0 items-center rounded-full px-2 text-[11px] font-medium text-ink shadow-[inset_0_0_0_1px_var(--edge)]">
+                    {metric}
+                  </span>
+                )}
                 <span className="flex shrink-0 items-center gap-1 font-mono text-[10px] text-ink-3">
                   {project?.year}
                   <ArrowUpRight size={11} className="work-arrow" aria-hidden="true" />
