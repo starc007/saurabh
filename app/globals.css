@@ -146,6 +146,12 @@ html[data-vt="page"]::view-transition-new(root) { animation: page-in 360ms cubic
 @keyframes page-out { to { opacity: 0; transform: translateY(-6px); filter: blur(3px); } }
 @keyframes page-in { from { opacity: 0; transform: translateY(10px); filter: blur(3px); } }
 
+/* Without JavaScript the entry animations never run, so show their end state.
+   Motion server-renders the start state (opacity:0) inline. */
+@media (scripting: none) {
+  [style^="opacity:0;"], [style="opacity:0"] { opacity: 1 !important; transform: none !important; filter: none !important; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }

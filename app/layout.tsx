@@ -75,6 +75,7 @@ const jsonLd = {
       "@type": "Person",
       "@id": `${SITE.url}/#person`,
       name: SITE.name,
+      description: SITE.oneLine,
       alternateName: ["Saurabh", "starc007", "saura3h"],
       url: SITE.url,
       image: `${SITE.url}/profile.png`,
