@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { Component, File, Hash, Image as ImageIcon, Type } from "lucide-react";
 import { TransitionLink as Link } from "../TransitionLink";
+import { hasEdits } from "./edits";
 import { useInspect } from "./InspectProvider";
 import { PAGES } from "./pages";
 
@@ -11,7 +12,7 @@ const ICONS = { frame: Hash, text: Type, image: ImageIcon, component: Component 
 /** Left panel: the site's pages, then every layer on the current board. */
 export function LayersPanel() {
   const pathname = usePathname();
-  const { layers, target, setTarget } = useInspect();
+  const { layers, target, setTarget, selected, setSelected } = useInspect();
   const reduce = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   return (
@@ -38,17 +39,23 @@ export function LayersPanel() {
       <ul className="px-2 pb-4" aria-hidden="true" onMouseLeave={() => setTarget(null)}>
         {layers.map((layer, i) => {
           const Icon = ICONS[layer.kind];
-          const on = layer.el === target;
+          const picked = layer.el === selected;
+          const on = picked || layer.el === target;
           return (
             <li
               key={i}
               onMouseEnter={() => setTarget(layer.el)}
-              onClick={() => layer.el.scrollIntoView({ block: "center", behavior: reduce() ? "auto" : "smooth" })}
-              className={`flex h-[26px] cursor-default items-center gap-2 truncate rounded-md pr-2 text-[12px] transition-colors duration-150 ${on ? "bg-accent-bg text-ink" : "text-ink-2"}`}
+              // Like a design tool: clicking a layer selects it for the Inspect panel.
+              onClick={() => {
+                setSelected(picked ? null : layer.el);
+                layer.el.scrollIntoView({ block: "center", behavior: reduce() ? "auto" : "smooth" });
+              }}
+              className={`flex h-[26px] cursor-default items-center gap-2 truncate rounded-md pr-2 text-[12px] transition-colors duration-150 ${picked ? "bg-accent-bg font-medium text-ink" : on ? "bg-canvas-raised text-ink" : "text-ink-2"}`}
               style={{ paddingLeft: 8 + layer.depth * 16 }}
             >
               <Icon size={12} className={`shrink-0 ${on ? "text-accent" : "text-ink-3"}`} />
               <span className="truncate">{layer.name}</span>
+              {hasEdits(layer.el) && <i className="ml-auto size-1.5 shrink-0 rounded-full bg-accent" title="Edited" />}
             </li>
           );
         })}

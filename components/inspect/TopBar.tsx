@@ -1,7 +1,7 @@
 "use client";
 
 import { LayoutGroup, motion, useReducedMotion } from "motion/react";
-import { Command, FolderClosed, Hash, House, MousePointer2, Type } from "lucide-react";
+import { Command, FolderClosed, Hand, House, MousePointer2, Type } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useId } from "react";
 import { Tooltip } from "../beui/Tooltip";
@@ -9,7 +9,14 @@ import { LinkButton } from "../LinkButton";
 import { OPEN_COMMAND_MENU } from "../CommandMenu";
 import { TransitionLink as Link } from "../TransitionLink";
 import { LINKS } from "@/utils/profile";
+import { useInspect } from "./InspectProvider";
 import { pageName } from "./pages";
+
+const TOOLS = [
+  { id: "select", label: "Select", key: "V", icon: MousePointer2 },
+  { id: "hand", label: "Browse", key: "H", icon: Hand },
+  { id: "text", label: "Text", key: "T", icon: Type },
+] as const;
 
 const NAV = [
   { href: "/", label: "Home", icon: House },
@@ -21,23 +28,32 @@ export function TopBar() {
   const pathname = usePathname();
   const navigationId = useId();
   const reducedMotion = useReducedMotion();
+  const { tool, setTool } = useInspect();
 
   return (
     <header className="tool-bar fixed inset-x-0 top-0 z-40 flex h-11 items-center gap-2 border-b border-edge bg-canvas px-2.5">
       <Link href="/" aria-label="Saurabh Chauhan, home" className="px-1.5 font-pixel text-[15px] leading-none">
         saura3h<span className="text-accent">.</span>
       </Link>
-      {/* Tool icons are decoration: the board is always in select mode. */}
-      <div aria-hidden="true" className="hidden items-center gap-0.5 md:flex">
-        <span className="grid size-7 place-items-center rounded-full bg-canvas-raised text-ink">
-          <MousePointer2 size={14} strokeWidth={1.75} />
-        </span>
-        <span className="grid size-7 place-items-center rounded-full text-ink-3">
-          <Hash size={14} strokeWidth={1.75} />
-        </span>
-        <span className="grid size-7 place-items-center rounded-full text-ink-3">
-          <Type size={14} strokeWidth={1.75} />
-        </span>
+      {/* Real tools, shown where the Inspect panel is: they change what a click on the board does. */}
+      <div role="toolbar" aria-label="Tools" className="hidden items-center gap-0.5 min-[1200px]:flex">
+        {TOOLS.map((t) => {
+          const on = tool === t.id;
+          return (
+            <Tooltip key={t.id} content={`${t.label} ${t.key}`} side="bottom">
+              <button
+                type="button"
+                aria-label={t.label}
+                aria-pressed={on}
+                aria-keyshortcuts={t.key}
+                onClick={() => setTool(t.id)}
+                className={`grid size-7 place-items-center rounded-full transition-colors ${on ? "bg-canvas-raised text-ink" : "text-ink-3 hover:text-ink"}`}
+              >
+                <t.icon size={14} strokeWidth={1.75} aria-hidden="true" />
+              </button>
+            </Tooltip>
+          );
+        })}
       </div>
 
       <p className="pointer-events-none absolute left-1/2 hidden -translate-x-1/2 text-[12px] text-ink-2 sm:block">

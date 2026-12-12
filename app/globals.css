@@ -177,3 +177,8 @@ html[data-vt="page"]::view-transition-new(root) { animation: page-in 360ms cubic
   /* With animation off the wireframe cover would never clear, so drop it. */
   .board [data-layer]::after { display: none; }
 }
+
+/* Inspect tools: Select and Text take over clicks on the board, so links show the tool's cursor. */
+.board[data-tool="select"], .board[data-tool="select"] * { cursor: default; }
+.board[data-tool="text"], .board[data-tool="text"] * { cursor: text; }
+.board [data-editing] { outline: 1.5px solid var(--accent); outline-offset: 2px; border-radius: 2px; cursor: text; }
