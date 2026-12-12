@@ -48,6 +48,14 @@
   --color-ink-3: var(--ink-3);
   --color-accent: var(--accent);
   --color-accent-bg: var(--accent-bg);
+  /* beUI theme tokens (components/beui), mapped to the site's palette. Primary is ink, like the CTAs. */
+  --color-card: var(--canvas-raised);
+  --color-primary: var(--ink);
+  --color-primary-foreground: var(--canvas);
+  --color-foreground: var(--ink);
+  --color-muted-foreground: var(--ink-2);
+  --color-border: var(--edge);
+  --color-ring: var(--accent);
   --font-sans: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-code), ui-monospace, monospace;
   --font-display: var(--font-head), var(--font-ui), ui-sans-serif, system-ui, sans-serif;

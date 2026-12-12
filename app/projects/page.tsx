@@ -113,13 +113,13 @@ export default function ProjectPage() {
 
       <ActivityMap onPickYear={pickYear} />
 
-      <div {...layer("Filters", "frame", 0.42)} className="-mx-5 mt-6 overflow-x-auto px-5 [scrollbar-width:none] sm:mx-0 sm:px-0">
+      <div {...layer("Filters", "frame", 0.42)} className="mt-6">
         <Tabs value={filter} onValueChange={(v) => setFilter(v as FilterValue)}>
           <TabsList>
             {FILTERS.map(({ value, label }) => (
               <TabsTrigger key={value} value={value} className="gap-1.5 px-2.5 py-1 text-[12px]">
                 {label}
-                <span className="font-mono text-[10px] text-ink-3">{EVERY_PROJECT.filter(inFilter(value)).length}</span>
+                <span className="font-mono text-[10px] opacity-60">{EVERY_PROJECT.filter(inFilter(value)).length}</span>
               </TabsTrigger>
             ))}
           </TabsList>
