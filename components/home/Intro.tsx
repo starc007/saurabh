@@ -1,11 +1,11 @@
 import { ArrowUpRight } from "lucide-react";
 import { LinkButton } from "../LinkButton";
-import { BIO, HEADLINE, LINKS, NOW_BUILDING } from "@/utils/profile";
+import { BIO, HEADLINE, LINKS } from "@/utils/profile";
+import { NowBuilding } from "./NowBuilding";
 import { SITE } from "@/utils/site";
 import { layer } from "@/utils/layer";
 
 const [first, ...rest] = HEADLINE.split(" people ");
-
 export function Intro() {
   return (
     <section aria-label="Intro">
@@ -18,23 +18,14 @@ export function Intro() {
         </div>
       </div>
 
-      <p {...layer("Headline", "text", 0.38)} className="mt-6 text-[24px] font-medium leading-[1.15] tracking-[-0.035em] sm:text-[28px]">
+      <p {...layer("Headline", "text", 0.38)} className="font-display mt-6 text-[24px] font-medium leading-[1.15] tracking-[-0.03em] sm:text-[28px]">
         {first} <span className="text-accent">people {rest.join(" people ")}</span>
       </p>
       <p {...layer("Bio", "text", 0.44)} className="mt-3 max-w-[30rem] text-[14px] leading-[1.6] text-ink-2">
         {BIO}
       </p>
 
-      <p {...layer("Now building", "text", 0.5)} className="mt-3 flex items-center gap-2 text-[13px] text-ink-2">
-        <span className="relative flex size-2" aria-hidden="true">
-          <span className="live-ping absolute inset-0 rounded-full bg-accent" />
-          <span className="relative size-2 rounded-full bg-accent" />
-        </span>
-        Now building
-        <a href={NOW_BUILDING[0].href} target="_blank" rel="noopener noreferrer" className="text-link text-ink">
-          {NOW_BUILDING[0].label}
-        </a>
-      </p>
+      <NowBuilding />
 
       <div {...layer("Actions", "frame", 0.56)} className="mt-5 flex flex-wrap items-center gap-2">
         <LinkButton href={LINKS.calendar} variant="primary" className="pr-3.5">

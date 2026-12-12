@@ -24,9 +24,9 @@ const toHex = (color: string) => {
   return m ? "#" + m.slice(1, 4).map((v) => (+v).toString(16).padStart(2, "0")).join("") : color;
 };
 
-// next/font names families like "GeistSans"; show them the way a designer would.
+// next/font may name families like "GeistPixelSquare"; show them the way a designer would.
 const fontName = (family: string) =>
-  (family.split(",")[0] ?? "").replace(/["']/g, "").replace(/^GeistSans$/, "Geist").replace(/^GeistMono$/, "Geist Mono").replace(/^GeistPixel.*/, "Geist Pixel");
+  (family.split(",")[0] ?? "").replace(/["']/g, "").replace(/^GeistPixel.*/, "Geist Pixel");
 
 function read(el: HTMLElement, board: HTMLElement, name: string): Info {
   const b = board.getBoundingClientRect();

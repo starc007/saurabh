@@ -1,8 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { SITE } from "@/utils/site";
-import { GeistSans } from "geist/font/sans";
-import { GeistMono } from "geist/font/mono";
+import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { GeistPixelSquare } from "geist/font/pixel";
+
+// Same families as the ui-components repo: Inter for UI, Plus Jakarta Sans for headings, JetBrains Mono for code.
+const inter = Inter({ subsets: ["latin"], variable: "--font-ui" });
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-head" });
+const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-code" });
 import "./globals.css";
 import Footer from "@/components/Footer";
 import { ContactCard } from "@/components/ContactCard";
@@ -122,7 +126,7 @@ export default function RootLayout({
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       </head>
       <body
-        className={`${GeistSans.variable} ${GeistMono.variable} ${GeistPixelSquare.variable} antialiased relative min-h-screen bg-desk text-ink`}
+        className={`${inter.variable} ${jakarta.variable} ${jetbrains.variable} ${GeistPixelSquare.variable} antialiased relative min-h-screen bg-desk text-ink`}
       >
         <TracwellAnalytics />
         <MotionProvider>
