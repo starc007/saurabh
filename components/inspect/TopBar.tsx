@@ -1,7 +1,7 @@
 "use client";
 
 import { LayoutGroup, motion, useReducedMotion } from "motion/react";
-import { Command, FolderClosed, Hand, House, MousePointer2, Type } from "lucide-react";
+import { Command, FolderClosed, Hand, House, MousePointer2, SquareTerminal, Type } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useId } from "react";
 import { Tooltip } from "../beui/Tooltip";
@@ -11,6 +11,7 @@ import { TransitionLink as Link } from "../TransitionLink";
 import { LINKS } from "@/utils/profile";
 import { useInspect } from "./InspectProvider";
 import { pageName } from "./pages";
+import { TOGGLE_TERMINAL } from "./Terminal";
 
 const TOOLS = [
   { id: "select", label: "Select", key: "V", icon: MousePointer2 },
@@ -93,6 +94,17 @@ export function TopBar() {
             aria-keyshortcuts="Meta+K Control+K"
           >
             <Command size={14} strokeWidth={1.75} aria-hidden="true" />
+          </button>
+        </Tooltip>
+        <Tooltip content="Terminal ⌘J" side="bottom">
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event(TOGGLE_TERMINAL))}
+            className="icon-button"
+            aria-label="Toggle terminal"
+            aria-keyshortcuts="Meta+J Control+J `"
+          >
+            <SquareTerminal size={14} strokeWidth={1.75} aria-hidden="true" />
           </button>
         </Tooltip>
         <LinkButton href={LINKS.calendar} variant="primary" className="h-7 px-3 text-[12px]">

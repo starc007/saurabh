@@ -16,6 +16,7 @@ import { InspectProvider } from "@/components/inspect/InspectProvider";
 import { TopBar } from "@/components/inspect/TopBar";
 import { LayersPanel } from "@/components/inspect/LayersPanel";
 import { InspectPanel } from "@/components/inspect/InspectPanel";
+import { Terminal } from "@/components/inspect/Terminal";
 import { FrameLabel } from "@/components/inspect/FrameLabel";
 import { Board } from "@/components/inspect/Board";
 import { CommandMenu } from "@/components/CommandMenu";
@@ -135,6 +136,7 @@ export default function RootLayout({
               <TopBar />
               <LayersPanel />
               <InspectPanel />
+              <Terminal />
               {/* The page is drawn as a frame on a desk, between the two panels. */}
               <main className="desk min-h-screen px-3 pb-12 pt-16 sm:px-6 sm:pt-20 min-[1200px]:px-[264px]">
                 <FrameLabel />
