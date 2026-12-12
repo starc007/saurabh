@@ -10,6 +10,7 @@ import { BIO, HEADLINE, LINKS, NOW_BUILDING, PRODUCTS, ROLES, STACK, type Produc
 import { resetEdits, setStyle } from "./edits";
 import { useInspect, type Tool } from "./InspectProvider";
 import { pageName } from "./pages";
+import { currentTheme, setTheme, toggleTheme } from "@/utils/theme";
 
 /** Other components open or close the terminal with this event. */
 export const TOGGLE_TERMINAL = "toggle-terminal";
@@ -45,6 +46,7 @@ const HELP: [string, string][] = [
   ["select <layer>", "select a layer in the Inspect panel"],
   ["style <prop> <value>", "set CSS on the selected layer"],
   ["tool <select|hand|text>", "switch the canvas tool"],
+  ["theme [light|dark]", "switch the site theme"],
   ["reset", "undo every edit on the page"],
   ["clear", "clear the screen"],
   ["exit", "close the terminal"],
@@ -342,6 +344,13 @@ export function Terminal() {
         setTool(t);
         return <span className="text-white/50">tool: {t}</span>;
       }
+      case "theme": {
+        const want = arg.toLowerCase();
+        if (want === "light" || want === "dark") setTheme(want);
+        else if (want) return { err: "theme: pick light or dark" };
+        else toggleTheme();
+        return <span className="text-white/50">theme: {currentTheme()}</span>;
+      }
       case "reset":
         resetEdits();
         bump();
@@ -400,6 +409,8 @@ export function Terminal() {
           ? ["home", "projects"]
           : cmd === "tool"
             ? ["select", "hand", "text"]
+            : cmd === "theme"
+              ? ["light", "dark"]
             : cmd === "open"
               ? [...Object.keys(SOCIAL), ...PRODUCTS.map((p) => p.title), ...EVERY_PROJECT.map((p) => p.title)]
               : [...PRODUCTS.map((p) => p.title), ...EVERY_PROJECT.map((p) => p.title)];

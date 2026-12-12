@@ -11,7 +11,7 @@ const ITEMS = NOW_BUILDING.map((n) => ({ ...n, product: PRODUCTS.find((p) => p.t
  * Color stops for the comet of brand colors that runs around the open pill's border. Only the stops
  * go inline: the angle must stay in CSS (.now-item::before), or it resolves once and never moves.
  */
-function sweepStops(colors: string[] = ["#141414"]) {
+function sweepStops(colors: string[] = ["var(--ink)"]) {
   const tail = 40;
   const stops = colors.map((c, i) => `${c} ${tail + ((100 - tail) * (i + 1)) / colors.length}%`);
   return `transparent 0% ${tail}%, ${stops.join(", ")}`;
@@ -79,7 +79,7 @@ export function NowBuilding() {
                 onBlur={() => setHovered(null)}
                 style={
                   {
-                    "--brand": item.product?.brand[0] ?? "#141414",
+                    "--brand": item.product?.brand[0] ?? "var(--ink)",
                     "--brand-stops": sweepStops(item.product?.brand),
                   } as React.CSSProperties
                 }

@@ -53,7 +53,7 @@ export function Board({ children }: { children: ReactNode }) {
     <article
       ref={board}
       data-tool={tool}
-      className="board relative mx-auto w-full max-w-160 bg-canvas px-5 pb-6 pt-7 shadow-[0_0_0_1px_rgb(0_0_0/0.05)] sm:px-10 sm:pb-8 sm:pt-9"
+      className="board relative mx-auto w-full max-w-160 bg-canvas px-5 pb-6 pt-7 shadow-[0_0_0_1px_var(--hairline)] sm:px-10 sm:pb-8 sm:pt-9"
       onPointerMove={(e) => {
         if (!canHover()) return;
         const el = (e.target as HTMLElement).closest<HTMLElement>("[data-layer]");

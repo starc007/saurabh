@@ -1,7 +1,7 @@
 "use client";
 
 import { LayoutGroup, motion, useReducedMotion } from "motion/react";
-import { Command, FolderClosed, Hand, House, MousePointer2, SquareTerminal, Type } from "lucide-react";
+import { Command, FolderClosed, Hand, House, Moon, MousePointer2, SquareTerminal, Sun, Type } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useId } from "react";
 import { Tooltip } from "../beui/Tooltip";
@@ -9,6 +9,7 @@ import { LinkButton } from "../LinkButton";
 import { OPEN_COMMAND_MENU } from "../CommandMenu";
 import { TransitionLink as Link } from "../TransitionLink";
 import { LINKS } from "@/utils/profile";
+import { toggleTheme } from "@/utils/theme";
 import { useInspect } from "./InspectProvider";
 import { pageName } from "./pages";
 import { TOGGLE_TERMINAL } from "./Terminal";
@@ -105,6 +106,13 @@ export function TopBar() {
             aria-keyshortcuts="Meta+J Control+J `"
           >
             <SquareTerminal size={14} strokeWidth={1.75} aria-hidden="true" />
+          </button>
+        </Tooltip>
+        <Tooltip content="Toggle theme" side="bottom">
+          <button type="button" onClick={toggleTheme} className="icon-button" aria-label="Toggle dark mode">
+            {/* CSS shows the icon for the theme you'd switch to, so it's right before hydration too. */}
+            <Moon className="theme-moon" size={14} strokeWidth={1.75} aria-hidden="true" />
+            <Sun className="theme-sun" size={14} strokeWidth={1.75} aria-hidden="true" />
           </button>
         </Tooltip>
         <LinkButton href={LINKS.calendar} variant="primary" className="h-7 px-3 text-[12px]">

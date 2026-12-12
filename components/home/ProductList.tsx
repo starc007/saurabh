@@ -30,7 +30,7 @@ export function ProductList() {
                 width={p.image.width}
                 height={p.image.height}
                 loading="lazy"
-                className="aspect-[16/9] w-full rounded-[10px] object-cover object-top shadow-[0_0_0_1px_rgb(0_0_0/0.06)]"
+                className="aspect-[16/9] w-full rounded-[10px] object-cover object-top shadow-[0_0_0_1px_var(--hairline)]"
               />
               <div className="flex flex-1 flex-col px-2 pb-1.5 pt-3">
                 <div className="flex items-center gap-2">

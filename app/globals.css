@@ -1,19 +1,40 @@
 @import "tailwindcss";
 
-/* Light only. The site is drawn as a design file: a grey desk, a light board on it. */
+/* The site is drawn as a design file: a desk, a board on it. Every token is light-dark(), so the
+   theme follows the system, or html[data-theme] when the visitor picked one (set before paint). */
 :root {
-  color-scheme: light;
-  --desk: #e7e6e2;
-  --canvas: #fbfbfa;
-  --canvas-raised: #f2f1ee;
-  --canvas-sunken: #ecebe7;
-  --edge: #e4e3df;
-  --edge-subtle: #eeede9;
-  --ink: #141414;
-  --ink-2: #6c6c69;
-  --ink-3: #7d7c78;
-  --accent: #ff7038;
-  --accent-bg: #ffe9e0;
+  color-scheme: light dark;
+  --desk: light-dark(#e7e6e2, #0f0f0e);
+  --canvas: light-dark(#fbfbfa, #191918);
+  --canvas-raised: light-dark(#f2f1ee, #232322);
+  --canvas-sunken: light-dark(#ecebe7, #1f1f1e);
+  --edge: light-dark(#e4e3df, #2d2d2b);
+  --edge-subtle: light-dark(#eeede9, #242423);
+  --ink: light-dark(#141414, #ededeb);
+  --ink-2: light-dark(#6c6c69, #a5a4a0);
+  --ink-3: light-dark(#7d7c78, #8c8b87);
+  --accent: light-dark(#ff7038, #ff7a47);
+  --accent-bg: light-dark(#ffe9e0, #3b2218);
+  /* Fine lines and dots that sit on the canvas or desk. */
+  --hairline: light-dark(rgb(0 0 0 / .06), rgb(255 255 255 / .08));
+  --dot: light-dark(rgb(0 0 0 / .11), rgb(255 255 255 / .07));
+  /* The primary button is ink on canvas, so it flips with the theme. */
+  --btn-hover: light-dark(#2b2b2a, #d4d3cf);
+  --btn-chip-bg: light-dark(rgb(255 255 255 / .13), rgb(0 0 0 / .08));
+  --btn-chip-fg: light-dark(rgb(255 255 255 / .72), rgb(0 0 0 / .6));
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+/* While the theme flips, skip transitions so every surface changes in the same frame. */
+:root[data-theme-switching] *, :root[data-theme-switching] *::before, :root[data-theme-switching] *::after { transition: none !important; }
+
+/* Theme button: the icon shows the theme you'd switch to. */
+.theme-sun { display: none; }
+:root[data-theme="dark"] .theme-sun { display: block; }
+:root[data-theme="dark"] .theme-moon { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-sun { display: block; }
+  :root:not([data-theme="light"]) .theme-moon { display: none; }
 }
 @theme inline {
   --color-desk: var(--desk);
@@ -49,7 +70,7 @@ h1, h2, h3, .font-display { font-family: var(--font-head), var(--font-ui), sans-
 a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 
 /* Desk: a faint dot grid behind the board. */
-.desk { background-image: radial-gradient(rgb(0 0 0 / .11) 1px, transparent 1.2px); background-size: 20px 20px; }
+.desk { background-image: radial-gradient(var(--dot) 1px, transparent 1.2px); background-size: 20px 20px; }
 
 /* Nav tabs in the top bar. */
 .nav-tabs { display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--canvas-raised); }
@@ -65,7 +86,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .btn:active { transform: scale(.97); }
 .btn-primary { background: var(--ink); color: var(--canvas); box-shadow: inset 0 1px 0 rgb(255 255 255 / .14), 0 1px 2px rgb(0 0 0 / .16); }
 .btn-outline { background: var(--canvas); color: var(--ink); box-shadow: inset 0 0 0 1px var(--edge); }
-.btn-chip { display: inline-flex; align-items: center; height: 18px; padding: 0 6px; margin-right: -4px; border-radius: 999px; background: rgb(255 255 255 / .13); color: rgb(255 255 255 / .72); font: 10px var(--font-code), monospace; }
+.btn-chip { display: inline-flex; align-items: center; height: 18px; padding: 0 6px; margin-right: -4px; border-radius: 999px; background: var(--btn-chip-bg); color: var(--btn-chip-fg); font: 10px var(--font-code), monospace; }
 
 /* Product cards: border-only, tinted with the product's brand color on hover. */
 .product-card { box-shadow: inset 0 0 0 1px var(--edge); transition: box-shadow 220ms ease; }
@@ -107,7 +128,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .work-arrow { transition: transform 220ms cubic-bezier(.16,1,.3,1), opacity 220ms ease; opacity: 0; transform: translate(-3px, 3px); }
 
 @media (hover: hover) and (pointer: fine) {
-  .btn-primary:hover { background: #2b2b2a; }
+  .btn-primary:hover { background: var(--btn-hover); }
   .btn-outline:hover { background: var(--canvas-raised); }
   .text-link:hover { color: var(--accent); }
   .text-link:hover svg { transform: translate(1px, -1px); }

@@ -31,7 +31,7 @@ export interface ProductInfo {
   image: { src: string; width: number; height: number };
   /** Square app icon, shown where the screenshot is too small to read. */
   logo: string;
-  /** Brand colors, first is the main one. Used for the animated border in "Building". */
+  /** Brand colors (any CSS color, so var(--ink) follows the theme), first is the main one. Used for the animated border in "Building". */
   brand: string[];
   wide?: boolean;
 }
@@ -52,7 +52,7 @@ export const PRODUCTS: ProductInfo[] = [
     description: "Free, open-source motion components for React and React Native.",
     image: { src: "/projects/beui.png", width: 1600, height: 900 },
     logo: "/logos/beui.png",
-    brand: ["#141414"],
+    brand: ["var(--ink)"],
   },
   {
     title: "beUI Pro",
@@ -60,7 +60,7 @@ export const PRODUCTS: ProductInfo[] = [
     description: "Production-ready blocks, pages, and templates, with lifetime access.",
     image: { src: "/projects/beui-pro.png", width: 1600, height: 900 },
     logo: "/logos/beui.png",
-    brand: ["#141414"],
+    brand: ["var(--ink)"],
   },
   {
     title: "dotsafe",

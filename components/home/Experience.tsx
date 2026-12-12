@@ -21,7 +21,7 @@ export function Experience() {
                   alt=""
                   width={28}
                   height={28}
-                  className="relative size-7 rounded-full bg-canvas shadow-[0_0_0_1px_rgb(0_0_0/0.06),0_0_0_4px_var(--canvas)]"
+                  className="relative size-7 rounded-full bg-canvas shadow-[0_0_0_1px_var(--hairline),0_0_0_4px_var(--canvas)]"
                 />
               ) : (
                 <span
