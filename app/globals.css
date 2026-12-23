@@ -51,6 +51,7 @@
   --color-accent: var(--accent);
   --color-accent-bg: var(--accent-bg);
   /* beUI theme tokens (components/beui), mapped to the site's palette. Primary is ink, like the CTAs. */
+  --color-background: var(--thumb);
   --color-card: var(--canvas-raised);
   --color-primary: var(--ink);
   --color-primary-foreground: var(--canvas);
