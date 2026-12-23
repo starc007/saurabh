@@ -31,7 +31,7 @@ export interface ProductInfo {
   image: { src: string; width: number; height: number };
   /** Square app icon, shown where the screenshot is too small to read. */
   logo: string;
-  /** Brand colors (any CSS color, so var(--ink) follows the theme), first is the main one. Used for the animated border in "Building". */
+  /** Brand colors (any CSS color, so var(--ink) follows the theme), first is the main one. Used for the ring in "Building" and the product card border. */
   brand: string[];
   wide?: boolean;
 }
